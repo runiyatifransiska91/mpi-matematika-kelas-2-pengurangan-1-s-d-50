@@ -1,0 +1,2832 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MPI Matematika Kelas 2 SD - Pengurangan Bilangan 1 s.d 50 | SDN Ujungalang 01</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Fredoka & Plus Jakarta Sans untuk keterbacaan anak SD -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ocean: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              500: '#3b82f6',
+              700: '#1d4ed8', // Warna Dominan Biru Samudra Dalam
+              800: '#1e40af',
+              900: '#1e3a8a',
+              950: '#0b1736',
+            },
+            leaf: {
+              300: '#bef264',
+              400: '#a3e635',
+              500: '#84cc16', // Warna Aksen Hijau Daun Muda / Limau
+              600: '#65a30d',
+              700: '#4d7c0f',
+            }
+          },
+          fontFamily: {
+            display: ['Fredoka', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* =====================================================================
+       GAYA DASAR, LATAR LUAR ANGKASA & PARTIKEL ANIMASI
+       ===================================================================== */
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: radial-gradient(ellipse at 20% 15%, #1d4ed8 0%, #102a71 42%, #07112e 85%, #04091a 100%);
+      color: #0f172a;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    h1, h2, h3, .font-kid {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    /* Kanvas Partikel Latar Belakang (Bintang, Gelembung, Daun Berguguran) */
+    #space-particle-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Dekorasi Nebula & Planet UI Luar Angkasa */
+    .nebula-glow-1 {
+      position: fixed;
+      top: -10%;
+      right: -8%;
+      width: 420px;
+      height: 420px;
+      background: radial-gradient(circle, rgba(29, 78, 216, 0.45) 0%, rgba(132, 204, 22, 0.14) 50%, transparent 72%);
+      filter: blur(36px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .nebula-glow-2 {
+      position: fixed;
+      bottom: -12%;
+      left: -8%;
+      width: 460px;
+      height: 460px;
+      background: radial-gradient(circle, rgba(132, 204, 22, 0.22) 0%, rgba(29, 78, 216, 0.35) 55%, transparent 75%);
+      filter: blur(42px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* =====================================================================
+       TOMBOL BUBBLE 3D GLOSSY & EFEK RIAK AIR (WATER RIPPLE)
+       ===================================================================== */
+    .btn-bubble {
+      position: relative;
+      overflow: hidden;
+      border-radius: 9999px;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s ease, filter 0.2s ease;
+      cursor: pointer;
+      user-select: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    /* Kilau 3D atas pada tombol bubble */
+    .btn-bubble::before {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 10%;
+      right: 10%;
+      height: 42%;
+      border-radius: 9999px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0.06) 100%);
+      pointer-events: none;
+    }
+
+    .btn-bubble:hover:not(:disabled) {
+      transform: translateY(-3px) scale(1.03);
+    }
+
+    .btn-bubble:active:not(:disabled) {
+      transform: translateY(2px) scale(0.97);
+    }
+
+    .btn-bubble:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-bubble-ocean {
+      background: linear-gradient(180deg, #3b82f6 0%, #1d4ed8 65%, #1e3a8a 100%);
+      color: #ffffff;
+      border: 2px solid #93c5fd;
+      box-shadow: 0 6px 0 #172554, 0 12px 20px rgba(29, 78, 216, 0.4);
+    }
+
+    .btn-bubble-leaf {
+      background: linear-gradient(180deg, #a3e635 0%, #84cc16 65%, #4d7c0f 100%);
+      color: #0f2906;
+      border: 2px solid #ecfccb;
+      box-shadow: 0 6px 0 #365314, 0 12px 20px rgba(132, 204, 22, 0.35);
+    }
+
+    .btn-bubble-white {
+      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 75%, #e2e8f0 100%);
+      color: #1e3a8a;
+      border: 2px solid #cbd5e1;
+      box-shadow: 0 5px 0 #94a3b8, 0 10px 18px rgba(15, 23, 42, 0.18);
+    }
+
+    .btn-bubble-amber {
+      background: linear-gradient(180deg, #fcd34d 0%, #f59e0b 68%, #b45309 100%);
+      color: #271502;
+      border: 2px solid #fef3c7;
+      box-shadow: 0 6px 0 #78350f, 0 12px 20px rgba(245, 158, 11, 0.35);
+    }
+
+    .btn-bubble-rose {
+      background: linear-gradient(180deg, #fb7185 0%, #e11d48 68%, #9f1239 100%);
+      color: #ffffff;
+      border: 2px solid #ffe4e6;
+      box-shadow: 0 6px 0 #881337, 0 12px 20px rgba(225, 29, 72, 0.35);
+    }
+
+    /* Animasi Riak Air saat Klik */
+    .water-ripple {
+      position: absolute;
+      border-radius: 50%;
+      transform: scale(0);
+      animation: ripple-spread 0.65s ease-out forwards;
+      background: radial-gradient(circle, rgba(255,255,255,0.75) 10%, rgba(163,230,53,0.45) 55%, transparent 75%);
+      pointer-events: none;
+    }
+
+    @keyframes ripple-spread {
+      to {
+        transform: scale(3.8);
+        opacity: 0;
+      }
+    }
+
+    /* =====================================================================
+       BINGKAI KARTU LUAR ANGKASA & TRANSISI HALAMAN
+       ===================================================================== */
+    .space-card-frame {
+      background: rgba(255, 255, 255, 0.97);
+      border: 3px solid #60a5fa;
+      box-shadow:
+        0 0 0 4px rgba(29, 78, 216, 0.35),
+        0 20px 45px -10px rgba(2, 6, 23, 0.65),
+        inset 0 2px 0 rgba(255, 255, 255, 1);
+      border-radius: 1.75rem;
+    }
+
+    .tab-section {
+      display: none;
+      animation: pageFadeSlide 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .tab-section.active {
+      display: block;
+    }
+
+    @keyframes pageFadeSlide {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.99);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Animasi Karakter Pemandu Melayang (Idle) */
+    @keyframes astronautFloat {
+      0%, 100% { transform: translateY(0px) rotate(-2deg); }
+      50% { transform: translateY(-9px) rotate(2deg); }
+    }
+
+    .astronaut-idle {
+      animation: astronautFloat 3.6s ease-in-out infinite;
+    }
+
+    /* Animasi Kartu Flip 3D */
+    .flip-card {
+      perspective: 1000px;
+      cursor: pointer;
+    }
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-card.flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+    .flip-card-front, .flip-card-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 1.25rem;
+    }
+    .flip-card-back {
+      transform: rotateY(180deg);
+    }
+
+    /* Animasi Benda diambil di Simulasi */
+    @keyframes popInObject {
+      0% { transform: scale(0.3) translateY(10px); opacity: 0; }
+      75% { transform: scale(1.08) translateY(-2px); opacity: 1; }
+      100% { transform: scale(1) translateY(0); opacity: 1; }
+    }
+    .sim-obj-enter {
+      animation: popInObject 0.32s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    /* Scrollbar rapi untuk navigasi */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Gaya Cetak Sertifikat */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #certificate-printable, #certificate-printable * {
+        visibility: visible;
+      }
+      #certificate-printable {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: auto;
+        margin: 0;
+        box-shadow: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="pb-24 md:pb-10">
+
+  <!-- Latar Belakang Luar Angkasa: Nebula & Kanvas Bintang/Gelembung/Daun -->
+  <div class="nebula-glow-1"></div>
+  <div class="nebula-glow-2"></div>
+  <canvas id="space-particle-canvas"></canvas>
+
+  <!-- Dekorasi Planet Realistis Bertekstur di Sudut UI -->
+  <div class="fixed top-16 left-3 w-20 h-20 md:w-28 md:h-28 pointer-events-none z-0 opacity-85 hidden sm:block">
+    <svg viewBox="0 0 140 140" class="w-full h-full drop-shadow-2xl">
+      <defs>
+        <radialGradient id="planetOceanGrad" cx="32%" cy="28%" r="72%">
+          <stop offset="0%" stop-color="#93c5fd" />
+          <stop offset="35%" stop-color="#1d4ed8" />
+          <stop offset="78%" stop-color="#1e3a8a" />
+          <stop offset="100%" stop-color="#091230" />
+        </radialGradient>
+        <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#bef264" stop-opacity="0.15" />
+          <stop offset="35%" stop-color="#84cc16" stop-opacity="0.75" />
+          <stop offset="65%" stop-color="#dbeafe" stop-opacity="0.85" />
+          <stop offset="100%" stop-color="#1d4ed8" stop-opacity="0.1" />
+        </linearGradient>
+      </defs>
+      <!-- Cincin Belakang -->
+      <ellipse cx="70" cy="70" rx="64" ry="18" transform="rotate(-22 70 70)" fill="none" stroke="url(#ringGrad)" stroke-width="7" />
+      <!-- Badan Planet -->
+      <circle cx="70" cy="70" r="36" fill="url(#planetOceanGrad)" />
+      <!-- Tekstur Atmosfer / Awan Planet -->
+      <path d="M40 58 Q62 50 96 60 Q78 68 42 66 Z" fill="#60a5fa" opacity="0.28" />
+      <path d="M44 80 Q72 74 98 82 Q76 90 48 86 Z" fill="#84cc16" opacity="0.22" />
+      <!-- Cincin Depan -->
+      <path d="M11 94 A 64 18 -22 0 0 129 46" fill="none" stroke="url(#ringGrad)" stroke-width="7" stroke-linecap="round" />
+    </svg>
+  </div>
+
+  <!-- =====================================================================
+       HEADER IDENTITAS & BILAH NAVIGASI UTAMA
+       ===================================================================== -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-ocean-950/85 border-b-2 border-ocean-500/40 shadow-xl">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2.5">
+      <div class="flex items-center justify-between gap-2">
+        <!-- Logo & Identitas Sekolah -->
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br from-ocean-500 via-ocean-700 to-ocean-900 border-2 border-leaf-400 flex items-center justify-center shadow-lg shrink-0">
+            <!-- Ikon Roket & Simbol Matematika -->
+            <svg viewBox="0 0 48 48" class="w-8 h-8">
+              <defs>
+                <linearGradient id="badgeGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#bef264"/>
+                  <stop offset="100%" stop-color="#84cc16"/>
+                </linearGradient>
+              </defs>
+              <circle cx="24" cy="24" r="20" fill="#1e3a8a" stroke="#93c5fd" stroke-width="1.5"/>
+              <rect x="12" y="21" width="24" height="6" rx="3" fill="url(#badgeGrad)" />
+              <circle cx="16" cy="14" r="2" fill="#fde047"/>
+              <circle cx="33" cy="34" r="1.8" fill="#93c5fd"/>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="px-2 py-0.5 text-[10px] sm:text-xs font-extrabold uppercase tracking-wider rounded-full bg-leaf-500 text-ocean-950">
+                SDN Ujungalang 01
+              </span>
+              <span class="text-[11px] sm:text-xs font-semibold text-blue-200 hidden sm:inline">
+                Kelas II (Fase A) • Semester 1
+              </span>
+            </div>
+            <h1 class="text-white font-bold text-sm sm:text-lg leading-tight truncate">
+              Matematika: Pengurangan Bilangan 1 s.d 50
+            </h1>
+          </div>
+        </div>
+
+        <!-- Kontrol Audio & Info Siswa -->
+        <div class="flex items-center gap-2 shrink-0">
+          <div id="header-student-pill" class="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-ocean-900/90 border border-ocean-500/50 text-blue-100 text-xs font-semibold">
+            <span class="w-2 h-2 rounded-full bg-leaf-400 animate-pulse"></span>
+            <span id="header-student-name">Siswa Hebat</span>
+          </div>
+
+          <button id="btn-sound-toggle" onclick="toggleAudio()" title="Suara Efek"
+            class="btn-bubble btn-bubble-leaf px-3 py-2 text-xs sm:text-sm">
+            <span id="sound-icon">🔊</span>
+            <span class="hidden sm:inline" id="sound-label">Suara Aktif</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Bilah Navigasi Menu (7 Tab Lengkap) -->
+      <nav aria-label="Navigasi Utama" class="mt-2.5 flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar pb-1">
+        <button data-tab="beranda" onclick="switchTab('beranda')" class="nav-btn btn-bubble btn-bubble-leaf px-3.5 py-2 text-xs sm:text-sm whitespace-nowrap">
+          🏠 Beranda
+        </button>
+        <button data-tab="tujuan" onclick="switchTab('tujuan')" class="nav-btn btn-bubble btn-bubble-white px-3.5 py-2 text-xs sm:text-sm whitespace-nowrap">
+          🎯 Tujuan
+        </button>
+        <button data-tab="materi" onclick="switchTab('materi')" class="nav-btn btn-bubble btn-bubble-white px-3.5 py-2 text-xs sm:text-sm whitespace-nowrap">
+          📚 Materi & Eksplorasi
+        </button>
+        <button data-tab="simulasi" onclick="switchTab('simulasi')" class="nav-btn btn-bubble btn-bubble-white px-3.5 py-2 text-xs sm:text-sm whitespace-nowrap">
+          🔬 Simulasi
+        </button>
+        <button data-tab="game" onclick="switchTab('game')" class="nav-btn btn-bubble btn-bubble-white px-3.5 py-2 text-xs sm:text-sm whitespace-nowrap">
+          🎮 Game Edukasi
+        </button>
+        <button data-tab="contoh" onclick="switchTab('contoh')" class="nav-btn btn-bubble btn-bubble-white px-3.5 py-2 text-xs sm:text-sm whitespace-nowrap">
+          📝 Contoh Soal
+        </button>
+        <button data-tab="kuis" onclick="switchTab('kuis')" class="nav-btn btn-bubble btn-bubble-white px-3.5 py-2 text-xs sm:text-sm whitespace-nowrap">
+          🏆 Kuis Evaluasi
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       KONTEN UTAMA APLIKASI (7 HALAMAN INTERAKTIF)
+       ===================================================================== -->
+  <main class="relative z-10 max-w-6xl mx-auto px-3 sm:px-6 pt-5 sm:pt-7">
+
+    <!-- ===================================================================
+         TAB 1: BERANDA
+         =================================================================== -->
+    <section id="tab-beranda" class="tab-section active">
+      <div class="space-card-frame p-5 sm:p-8 md:p-10 relative overflow-hidden">
+        <!-- Hiasan sudut bingkai luar angkasa -->
+        <div class="absolute top-0 right-0 w-36 h-36 bg-gradient-to-bl from-ocean-100 to-transparent rounded-bl-full pointer-events-none"></div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+          <!-- Kolom Teks Sambutan & Identitas -->
+          <div class="lg:col-span-7 space-y-4">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-ocean-100 border border-ocean-500/30 text-ocean-800 text-xs sm:text-sm font-bold">
+              <span>✨ Media Pembelajaran Interaktif (MPI) • Kurikulum Merdeka</span>
+            </div>
+
+            <h2 class="text-2xl sm:text-4xl font-bold text-ocean-900 leading-tight">
+              Ayo Belajar <span class="text-ocean-700 underline decoration-leaf-500 decoration-4 underline-offset-4">Pengurangan Bilangan 1 s.d 50</span> dengan Menyenangkan!
+            </h2>
+
+            <p class="text-slate-700 text-sm sm:text-base leading-relaxed">
+              Halo anak-anak hebat Kelas II! Di sini kita akan belajar menghitung pengurangan menggunakan benda-benda nyata di sekitar kita seperti buah apel segar, kelereng kaca, dan balok kayu puluhan-satuan. Yuk, tulis namamu dulu sebelum memulai!
+            </p>
+
+            <!-- Kotak Identitas Pembelajaran Resmi -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-ocean-50/90 border-2 border-ocean-200 rounded-2xl p-4">
+              <div class="flex items-start gap-2.5">
+                <span class="text-xl">🏫</span>
+                <div>
+                  <p class="text-[11px] font-bold uppercase text-ocean-700">Satuan Pendidikan</p>
+                  <p class="text-sm font-extrabold text-slate-900">SDN Ujungalang 01</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-2.5">
+                <span class="text-xl">👩‍🏫</span>
+                <div>
+                  <p class="text-[11px] font-bold uppercase text-ocean-700">Guru Kelas</p>
+                  <p class="text-sm font-extrabold text-slate-900">Runiyati Fransiska, S.Pd</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-2.5">
+                <span class="text-xl">🎒</span>
+                <div>
+                  <p class="text-[11px] font-bold uppercase text-ocean-700">Jenjang / Fase</p>
+                  <p class="text-sm font-extrabold text-slate-900">SD Kelas II (Fase A) • Sem. 1</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-2.5">
+                <span class="text-xl">📐</span>
+                <div>
+                  <p class="text-[11px] font-bold uppercase text-ocean-700">Mata Pelajaran</p>
+                  <p class="text-sm font-extrabold text-slate-900">Matematika</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Form Input Nama Siswa untuk Sertifikat -->
+            <div class="bg-leaf-300/30 border-2 border-leaf-500 rounded-2xl p-4 space-y-3">
+              <label for="input-student-name" class="block text-sm font-bold text-ocean-950">
+                ✍️ Ketik Nama Lengkapmu (Akan tertulis di Piagam Sertifikat):
+              </label>
+              <div class="flex flex-col sm:flex-row gap-2.5">
+                <input
+                  type="text"
+                  id="input-student-name"
+                  placeholder="Contoh: Budi Santoso"
+                  maxlength="40"
+                  class="flex-1 px-4 py-3 rounded-2xl border-2 border-ocean-300 focus:border-ocean-700 focus:outline-none text-slate-900 font-bold text-base bg-white shadow-inner"
+                />
+                <button onclick="saveStudentName()" class="btn-bubble btn-bubble-ocean px-5 py-3 text-sm sm:text-base">
+                  💾 Simpan Nama
+                </button>
+              </div>
+              <p id="student-welcome-msg" class="text-xs font-semibold text-leaf-700 hidden">
+                ✅ Nama tersimpan! Selamat belajar, <span class="underline font-bold"></span>!
+              </p>
+            </div>
+
+            <!-- Tombol Aksi Utama -->
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <button onclick="switchTab('tujuan')" class="btn-bubble btn-bubble-leaf px-6 py-3.5 text-base sm:text-lg">
+                🚀 Mulai Belajar Sekarang
+              </button>
+              <button onclick="switchTab('simulasi')" class="btn-bubble btn-bubble-white px-5 py-3.5 text-sm sm:text-base">
+                🔬 Langsung Coba Simulasi
+              </button>
+            </div>
+          </div>
+
+          <!-- Kolom Ilustrasi Alat Peraga Realistis (Apel, Kelereng & Balok Kayu) -->
+          <div class="lg:col-span-5">
+            <div class="bg-gradient-to-b from-ocean-900 via-ocean-800 to-ocean-950 rounded-3xl p-5 border-4 border-ocean-400 shadow-2xl text-white">
+              <div class="text-center mb-3">
+                <span class="px-3 py-1 rounded-full bg-leaf-500 text-ocean-950 text-xs font-extrabold">
+                  Alat Peraga Konkret Matematika
+                </span>
+              </div>
+
+              <!-- SVG Ilustrasi Realistis Detail: Apel Merah Berdaun, Balok Kayu Serat Alami, Kelereng Kaca -->
+              <svg viewBox="0 0 360 270" class="w-full h-auto drop-shadow-xl">
+                <defs>
+                  <!-- Gradasi Meja Kayu Hangat -->
+                  <linearGradient id="heroWoodDesk" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#d97706"/>
+                    <stop offset="45%" stop-color="#b45309"/>
+                    <stop offset="100%" stop-color="#78350f"/>
+                  </linearGradient>
+                  <!-- Gradasi Apel Merah Realistis -->
+                  <radialGradient id="realAppleGrad" cx="35%" cy="30%" r="68%">
+                    <stop offset="0%" stop-color="#fca5a5"/>
+                    <stop offset="25%" stop-color="#ef4444"/>
+                    <stop offset="72%" stop-color="#b91c1c"/>
+                    <stop offset="100%" stop-color="#7f1d1d"/>
+                  </radialGradient>
+                  <!-- Gradasi Daun Bertulang Nyata -->
+                  <linearGradient id="realLeafGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#bef264"/>
+                    <stop offset="50%" stop-color="#65a30d"/>
+                    <stop offset="100%" stop-color="#365314"/>
+                  </linearGradient>
+                  <!-- Gradasi Balok Kayu Puluhan -->
+                  <linearGradient id="woodBlockGrad" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#fde68a"/>
+                    <stop offset="50%" stop-color="#f59e0b"/>
+                    <stop offset="100%" stop-color="#d97706"/>
+                  </linearGradient>
+                  <!-- Gradasi Kelereng Kaca -->
+                  <radialGradient id="glassMarbleGrad" cx="32%" cy="28%" r="68%">
+                    <stop offset="0%" stop-color="#ffffff"/>
+                    <stop offset="22%" stop-color="#60a5fa"/>
+                    <stop offset="75%" stop-color="#1d4ed8"/>
+                    <stop offset="100%" stop-color="#172554"/>
+                  </radialGradient>
+                </defs>
+
+                <!-- Permukaan Meja Belajar -->
+                <rect x="14" y="185" width="332" height="68" rx="16" fill="url(#heroWoodDesk)" stroke="#fbbf24" stroke-width="2"/>
+                <path d="M25 205 Q180 198 335 206" stroke="#92400e" stroke-width="2" fill="none" opacity="0.5"/>
+                <path d="M25 228 Q180 235 335 226" stroke="#451a03" stroke-width="2" fill="none" opacity="0.45"/>
+
+                <!-- Bayangan Benda di Atas Meja -->
+                <ellipse cx="95" cy="195" rx="46" ry="10" fill="#451a03" opacity="0.55"/>
+                <ellipse cx="205" cy="196" rx="34" ry="8" fill="#451a03" opacity="0.55"/>
+                <ellipse cx="290" cy="196" rx="36" ry="8" fill="#451a03" opacity="0.55"/>
+
+                <!-- 1. Balok Puluhan Kayu Bertekstur (10 kubus menyatu) -->
+                <g transform="translate(52, 42)">
+                  <rect x="0" y="0" width="28" height="150" rx="5" fill="url(#woodBlockGrad)" stroke="#92400e" stroke-width="2"/>
+                  <!-- Garis pembagi 10 satuan & serat kayu -->
+                  <line x1="0" y1="15" x2="28" y2="15" stroke="#92400e" stroke-width="1.5"/>
+                  <line x1="0" y1="30" x2="28" y2="30" stroke="#92400e" stroke-width="1.5"/>
+                  <line x1="0" y1="45" x2="28" y2="45" stroke="#92400e" stroke-width="1.5"/>
+                  <line x1="0" y1="60" x2="28" y2="60" stroke="#92400e" stroke-width="1.5"/>
+                  <line x1="0" y1="75" x2="28" y2="75" stroke="#92400e" stroke-width="1.5"/>
+                  <line x1="0" y1="90" x2="28" y2="90" stroke="#92400e" stroke-width="1.5"/>
+                  <line x1="0" y1="105" x2="28" y2="105" stroke="#92400e" stroke-width="1.5"/>
+                  <line x1="0" y1="120" x2="28" y2="120" stroke="#92400e" stroke-width="1.5"/>
+                  <line x1="0" y1="135" x2="28" y2="135" stroke="#92400e" stroke-width="1.5"/>
+                  <!-- Kilau tepi kayu -->
+                  <line x1="4" y1="4" x2="4" y2="146" stroke="#fef3c7" stroke-width="2" opacity="0.7"/>
+                  <text x="14" y="168" text-anchor="middle" fill="#fef08a" font-size="11" font-weight="bold">1 Puluhan</text>
+                </g>
+
+                <!-- 3 Kubus Satuan Kayu -->
+                <g transform="translate(92, 147)">
+                  <rect x="0" y="30" width="15" height="15" rx="3" fill="url(#woodBlockGrad)" stroke="#92400e" stroke-width="1.5"/>
+                  <rect x="18" y="30" width="15" height="15" rx="3" fill="url(#woodBlockGrad)" stroke="#92400e" stroke-width="1.5"/>
+                  <rect x="9" y="13" width="15" height="15" rx="3" fill="url(#woodBlockGrad)" stroke="#92400e" stroke-width="1.5"/>
+                  <text x="16" y="63" text-anchor="middle" fill="#fef08a" font-size="11" font-weight="bold">3 Satuan</text>
+                </g>
+
+                <!-- 2. Buah Apel Merah Realistis dengan Tangkai & Daun Bertulang -->
+                <g transform="translate(168, 102)">
+                  <!-- Tangkai Kayu -->
+                  <path d="M36 22 Q34 8 42 2" stroke="#5c2d0c" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+                  <!-- Daun Bertulang Nyata -->
+                  <path d="M38 14 C52 2, 72 6, 74 18 C62 24, 46 22, 38 14 Z" fill="url(#realLeafGrad)" stroke="#365314" stroke-width="1.2"/>
+                  <!-- Tulang Daun Utama & Cabang -->
+                  <path d="M39 14 Q56 13 72 17" stroke="#ecfccb" stroke-width="1.2" fill="none"/>
+                  <path d="M48 13 L53 8 M57 14 L63 10 M51 15 L56 19" stroke="#ecfccb" stroke-width="0.9" fill="none"/>
+                  <!-- Bentuk Buah Apel -->
+                  <path d="M37 22 C20 16, 4 30, 6 54 C8 78, 24 92, 37 88 C50 92, 66 78, 68 54 C70 30, 54 16, 37 22 Z" fill="url(#realAppleGrad)"/>
+                  <!-- Cekungan Tangkai -->
+                  <path d="M27 25 Q37 31 47 25" stroke="#7f1d1d" stroke-width="2" fill="none"/>
+                  <!-- Kilau Cahaya Alami pada Kulit Apel -->
+                  <ellipse cx="22" cy="42" rx="6" ry="13" transform="rotate(-18 22 42)" fill="#ffffff" opacity="0.42"/>
+                  <circle cx="19" cy="58" r="2.5" fill="#ffffff" opacity="0.35"/>
+                  <text x="37" y="108" text-anchor="middle" fill="#bbf7d0" font-size="11" font-weight="bold">Buah Nyata</text>
+                </g>
+
+                <!-- 3. Kelereng Kaca Berkilau -->
+                <g transform="translate(268, 146)">
+                  <circle cx="16" cy="30" r="16" fill="url(#glassMarbleGrad)" stroke="#93c5fd" stroke-width="1"/>
+                  <path d="M8 28 Q16 20 24 32 Q16 38 8 28 Z" fill="#84cc16" opacity="0.7"/>
+                  <circle cx="11" cy="24" r="3.5" fill="#ffffff" opacity="0.85"/>
+
+                  <circle cx="44" cy="32" r="14" fill="url(#glassMarbleGrad)" stroke="#93c5fd" stroke-width="1"/>
+                  <path d="M37 30 Q44 24 51 34" stroke="#fde047" stroke-width="2.5" fill="none" opacity="0.8"/>
+                  <circle cx="40" cy="27" r="3" fill="#ffffff" opacity="0.85"/>
+                  <text x="28" y="64" text-anchor="middle" fill="#bfdbfe" font-size="11" font-weight="bold">Kelereng</text>
+                </g>
+              </svg>
+
+              <p class="text-center text-xs text-blue-200 mt-1">
+                Contoh: <strong>13</strong> balok kayu dikurangi <strong>4</strong> balok = <strong>9</strong> balok tersisa!
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         TAB 2: TUJUAN PEMBELAJARAN
+         =================================================================== -->
+    <section id="tab-tujuan" class="tab-section">
+      <div class="space-card-frame p-5 sm:p-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b-2 border-ocean-100 pb-4 mb-6">
+          <div>
+            <span class="px-3 py-1 rounded-full bg-leaf-500 text-ocean-950 text-xs font-extrabold uppercase">
+              Capaian Pembelajaran Fase A
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-ocean-900 mt-1">
+              🎯 Tujuan Pembelajaran Hari Ini
+            </h2>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-600 font-semibold">
+            Matematika Kelas II • Pengurangan 1 s.d 50
+          </p>
+        </div>
+
+        <p class="text-slate-700 text-sm sm:text-base mb-6">
+          Setelah mengikuti kegiatan belajar, simulasi, dan latihan pada aplikasi ini, anak-anak diharapkan mampu:
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <!-- TP 1 -->
+          <div class="bg-gradient-to-b from-ocean-50 to-white border-2 border-ocean-300 rounded-3xl p-5 shadow-md flex flex-col justify-between">
+            <div>
+              <div class="w-14 h-14 rounded-2xl bg-ocean-700 text-white flex items-center justify-center text-2xl font-bold shadow-md mb-4">
+                1
+              </div>
+              <h3 class="text-lg font-bold text-ocean-900 mb-2">
+                Memahami Konsep Pengurangan Konkret
+              </h3>
+              <p class="text-sm text-slate-700 leading-relaxed">
+                Siswa mampu menjelaskan makna pengurangan sebagai kegiatan <strong>mengambil, memisahkan, atau mencari selisih</strong> kumpulan benda konkret dari bilangan 1 sampai dengan 50 dengan tepat.
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-ocean-200 flex items-center gap-2 text-xs font-bold text-ocean-700">
+              <span>🍎 Alat Peraga: Buah & Kelereng</span>
+            </div>
+          </div>
+
+          <!-- TP 2 -->
+          <div class="bg-gradient-to-b from-leaf-300/25 to-white border-2 border-leaf-500 rounded-3xl p-5 shadow-md flex flex-col justify-between">
+            <div>
+              <div class="w-14 h-14 rounded-2xl bg-leaf-500 text-ocean-950 flex items-center justify-center text-2xl font-bold shadow-md mb-4">
+                2
+              </div>
+              <h3 class="text-lg font-bold text-ocean-900 mb-2">
+                Menghitung Tanpa & Dengan Meminjam
+              </h3>
+              <p class="text-sm text-slate-700 leading-relaxed">
+                Siswa mampu melakukan operasi hitung pengurangan bilangan 1 s.d 50 baik secara mendatar maupun bersusun pendek, <strong>tanpa teknik meminjam maupun dengan teknik meminjam</strong> nilai tempat puluhan.
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-leaf-300 flex items-center gap-2 text-xs font-bold text-leaf-700">
+              <span>🪵 Alat Peraga: Balok Puluhan-Satuan</span>
+            </div>
+          </div>
+
+          <!-- TP 3 -->
+          <div class="bg-gradient-to-b from-amber-50 to-white border-2 border-amber-400 rounded-3xl p-5 shadow-md flex flex-col justify-between">
+            <div>
+              <div class="w-14 h-14 rounded-2xl bg-amber-500 text-ocean-950 flex items-center justify-center text-2xl font-bold shadow-md mb-4">
+                3
+              </div>
+              <h3 class="text-lg font-bold text-ocean-900 mb-2">
+                Memecahkan Masalah Sehari-hari
+              </h3>
+              <p class="text-sm text-slate-700 leading-relaxed">
+                Siswa mampu menyelesaikan soal cerita kehidupan sehari-hari yang berkaitan dengan pengurangan bilangan 1 s.d 50 (seperti menghitung sisa kue, pensil, atau buku) secara teliti dan percaya diri.
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-amber-200 flex items-center gap-2 text-xs font-bold text-amber-700">
+              <span>📖 Konteks: Kehidupan Sehari-hari</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-7 flex justify-end">
+          <button onclick="switchTab('materi')" class="btn-bubble btn-bubble-ocean px-6 py-3 text-base">
+            Lanjut ke Materi & Eksplorasi ➡️
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         TAB 3: MATERI & EKSPLORASI (EKSPLORASI BERTAHAP & KARTU KONSEP)
+         =================================================================== -->
+    <section id="tab-materi" class="tab-section">
+      <div class="space-card-frame p-5 sm:p-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b-2 border-ocean-100 pb-4 mb-5">
+          <div>
+            <span class="px-3 py-1 rounded-full bg-ocean-100 text-ocean-800 text-xs font-extrabold">
+              Eksplorasi Bertahap & Kartu Konsep
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-ocean-900 mt-1">
+              📚 Materi: Pengurangan Bilangan 1 s.d 50
+            </h2>
+          </div>
+          <div class="text-xs font-bold text-slate-600 bg-slate-100 px-3 py-1.5 rounded-full">
+            Klik setiap tahap belajar di bawah ini 👇
+          </div>
+        </div>
+
+        <!-- Sub-Tab Navigasi Bertahap (4 Tahap) -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 mb-6">
+          <button onclick="selectMateriStep(1)" id="mat-tab-1" class="mat-sub-btn btn-bubble btn-bubble-ocean py-2.5 px-3 text-xs sm:text-sm">
+            1️⃣ Konsep Dasar
+          </button>
+          <button onclick="selectMateriStep(2)" id="mat-tab-2" class="mat-sub-btn btn-bubble btn-bubble-white py-2.5 px-3 text-xs sm:text-sm">
+            2️⃣ Tanpa Meminjam
+          </button>
+          <button onclick="selectMateriStep(3)" id="mat-tab-3" class="mat-sub-btn btn-bubble btn-bubble-white py-2.5 px-3 text-xs sm:text-sm">
+            3️⃣ Teknik Meminjam
+          </button>
+          <button onclick="selectMateriStep(4)" id="mat-tab-4" class="mat-sub-btn btn-bubble btn-bubble-white py-2.5 px-3 text-xs sm:text-sm">
+            4️⃣ Kartu Flip & Cek Kilat
+          </button>
+        </div>
+
+        <!-- SUB-MATERI 1: KONSEP DASAR PENGURANGAN -->
+        <div id="materi-step-1" class="materi-panel space-y-5">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <div class="lg:col-span-6 space-y-3">
+              <h3 class="text-xl sm:text-2xl font-bold text-ocean-800">
+                Apa itu Pengurangan?
+              </h3>
+              <p class="text-slate-700 text-sm sm:text-base leading-relaxed">
+                <strong>Pengurangan</strong> adalah mengambil sebagian benda dari sekumpulan benda, sehingga jumlah benda yang tersisa menjadi <strong>lebih sedikit</strong>. Tanda pengurangan ditulis dengan simbol kurang (<strong>−</strong>).
+              </p>
+              <ul class="space-y-2 text-sm text-slate-800 bg-ocean-50 p-4 rounded-2xl border border-ocean-200">
+                <li class="flex items-start gap-2">
+                  <span class="text-leaf-600 font-bold">✔</span>
+                  <span>Contoh nyata: Ibu membeli <strong>15 buah apel</strong>. Sebanyak <strong>6 buah apel</strong> dimakan adik dan kakak.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-leaf-600 font-bold">✔</span>
+                  <span>Kalimat matematikanya: <strong>15 − 6 = 9</strong>.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-leaf-600 font-bold">✔</span>
+                  <span>Coba klik buah apel di samping untuk mengambilnya dan lihat sisa apelnya!</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Eksplorasi Interaktif Klik Buah Apel Realistis -->
+            <div class="lg:col-span-6 bg-gradient-to-b from-amber-50 to-orange-50 border-2 border-amber-300 rounded-3xl p-4 sm:p-5">
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs sm:text-sm font-extrabold text-amber-900">
+                  🍎 Piring Apel Interaktif (Klik apel untuk mengambil!)
+                </span>
+                <button onclick="resetInteractiveApples()" class="btn-bubble btn-bubble-white px-3 py-1 text-xs">
+                  🔄 Isi Ulang (15 Apel)
+                </button>
+              </div>
+
+              <!-- Grid 15 Apel SVG Realistis -->
+              <div id="interactive-apples-grid" class="grid grid-cols-5 gap-2.5 bg-white/90 p-3.5 rounded-2xl border border-amber-200 shadow-inner">
+                <!-- Diisi oleh JavaScript -->
+              </div>
+
+              <!-- Kalimat Matematika Real-time -->
+              <div class="mt-3.5 bg-ocean-900 text-white rounded-2xl p-3.5 text-center">
+                <p class="text-xs text-blue-200 mb-1">Kalimat Matematika:</p>
+                <p id="apple-equation-text" class="text-xl sm:text-2xl font-kid font-bold text-leaf-400">
+                  15 − 0 = 15
+                </p>
+                <p id="apple-story-text" class="text-xs text-blue-100 mt-1">
+                  Klik apel di atas untuk mulai mengurangi!
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUB-MATERI 2: PENGURANGAN TANPA MEMINJAM -->
+        <div id="materi-step-2" class="materi-panel hidden space-y-5">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <div class="lg:col-span-6 space-y-3">
+              <span class="px-3 py-1 rounded-full bg-leaf-400/40 text-leaf-700 text-xs font-extrabold">
+                Langkah Mudah dengan Nilai Tempat
+              </span>
+              <h3 class="text-xl sm:text-2xl font-bold text-ocean-800">
+                Pengurangan Tanpa Meminjam (Contoh: 38 − 14)
+              </h3>
+              <p class="text-slate-700 text-sm sm:text-base leading-relaxed">
+                Jika angka satuan di atas <strong>lebih besar atau sama dengan</strong> angka satuan di bawah, kita bisa langsung mengurangkannya sesuai nilai tempat!
+              </p>
+
+              <div class="space-y-2.5 bg-slate-50 p-4 rounded-2xl border-2 border-ocean-200 text-sm">
+                <div class="flex items-center gap-3">
+                  <span class="w-7 h-7 rounded-full bg-ocean-700 text-white font-bold flex items-center justify-center shrink-0">1</span>
+                  <p><strong>Kurangkan Satuan dengan Satuan:</strong> 8 satuan − 4 satuan = <strong>4 satuan</strong>.</p>
+                </div>
+                <div class="flex items-center gap-3">
+                  <span class="w-7 h-7 rounded-full bg-leaf-500 text-ocean-950 font-bold flex items-center justify-center shrink-0">2</span>
+                  <p><strong>Kurangkan Puluhan dengan Puluhan:</strong> 3 puluhan − 1 puluhan = <strong>2 puluhan</strong>.</p>
+                </div>
+                <div class="flex items-center gap-3">
+                  <span class="w-7 h-7 rounded-full bg-amber-500 text-ocean-950 font-bold flex items-center justify-center shrink-0">3</span>
+                  <p><strong>Gabungkan Hasilnya:</strong> 2 puluhan + 4 satuan = <strong>24</strong>.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Visualisasi Bersusun & Balok Kayu -->
+            <div class="lg:col-span-6 bg-ocean-50 border-2 border-ocean-300 rounded-3xl p-5">
+              <h4 class="text-center font-bold text-ocean-900 mb-3">Cara Bersusun Pendek & Nilai Tempat</h4>
+              <div class="grid grid-cols-2 gap-4 items-center">
+                <!-- Tabel Nilai Tempat -->
+                <div class="bg-white rounded-2xl p-4 border-2 border-ocean-200 shadow-sm">
+                  <div class="grid grid-cols-2 text-center font-bold text-xs mb-2">
+                    <span class="bg-ocean-100 text-ocean-800 py-1 rounded-l-lg">Puluhan</span>
+                    <span class="bg-leaf-300/50 text-leaf-700 py-1 rounded-r-lg">Satuan</span>
+                  </div>
+                  <div class="grid grid-cols-2 text-center font-kid text-3xl font-bold text-slate-800">
+                    <span>3</span>
+                    <span>8</span>
+                  </div>
+                  <div class="grid grid-cols-2 text-center font-kid text-3xl font-bold text-rose-600 relative">
+                    <span>1</span>
+                    <span>4</span>
+                    <span class="absolute -right-2 top-1 text-xl text-slate-700">−</span>
+                  </div>
+                  <hr class="my-2 border-2 border-slate-800">
+                  <div class="grid grid-cols-2 text-center font-kid text-3xl font-bold text-ocean-700">
+                    <span>2</span>
+                    <span>4</span>
+                  </div>
+                </div>
+
+                <!-- Ilustrasi Balok Kayu Puluhan & Satuan -->
+                <div class="bg-white rounded-2xl p-3.5 border-2 border-amber-200 text-center space-y-2">
+                  <p class="text-xs font-bold text-amber-900">Sisa Balok Kayu:</p>
+                  <svg viewBox="0 0 180 120" class="w-full h-28 mx-auto">
+                    <!-- 2 Batang Puluhan -->
+                    <rect x="20" y="10" width="18" height="95" rx="3" fill="#f59e0b" stroke="#92400e" stroke-width="1.5"/>
+                    <rect x="46" y="10" width="18" height="95" rx="3" fill="#f59e0b" stroke="#92400e" stroke-width="1.5"/>
+                    <!-- 4 Kubus Satuan -->
+                    <rect x="86" y="88" width="16" height="16" rx="3" fill="#84cc16" stroke="#365314" stroke-width="1.5"/>
+                    <rect x="108" y="88" width="16" height="16" rx="3" fill="#84cc16" stroke="#365314" stroke-width="1.5"/>
+                    <rect x="86" y="66" width="16" height="16" rx="3" fill="#84cc16" stroke="#365314" stroke-width="1.5"/>
+                    <rect x="108" y="66" width="16" height="16" rx="3" fill="#84cc16" stroke="#365314" stroke-width="1.5"/>
+                    <text x="42" y="117" text-anchor="middle" font-size="10" font-weight="bold" fill="#78350f">20</text>
+                    <text x="105" y="117" text-anchor="middle" font-size="10" font-weight="bold" fill="#365314">4</text>
+                  </svg>
+                  <p class="text-xs font-extrabold text-ocean-800">20 + 4 = 24</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUB-MATERI 3: PENGURANGAN DENGAN TEKNIK MEMINJAM -->
+        <div id="materi-step-3" class="materi-panel hidden space-y-5">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <div class="lg:col-span-6 space-y-3">
+              <span class="px-3 py-1 rounded-full bg-amber-200 text-amber-900 text-xs font-extrabold">
+                Trik Hebat Menukar Puluhan
+              </span>
+              <h3 class="text-xl sm:text-2xl font-bold text-ocean-800">
+                Pengurangan Dengan Meminjam (Contoh: 42 − 17)
+              </h3>
+              <p class="text-slate-700 text-sm sm:text-base leading-relaxed">
+                Perhatikan angka satuannya: <strong>2 − 7</strong> tidak bisa langsung dikurangkan karena 2 lebih kecil dari 7. Maka kita <strong>meminjam 1 puluhan</strong> dari angka 4!
+              </p>
+
+              <div class="space-y-2 bg-amber-50 p-4 rounded-2xl border-2 border-amber-300 text-sm">
+                <p><strong>Langkah 1 (Pinjam):</strong> 4 puluhan dipinjam 1 puluhan, sisa <strong>3 puluhan</strong>. 1 puluhan berubah jadi <strong>10 satuan</strong>, digabung dengan 2 satuan menjadi <strong>12 satuan</strong>.</p>
+                <p><strong>Langkah 2 (Kurangi Satuan):</strong> 12 satuan − 7 satuan = <strong>5 satuan</strong>.</p>
+                <p><strong>Langkah 3 (Kurangi Puluhan):</strong> 3 puluhan − 1 puluhan = <strong>2 puluhan</strong>.</p>
+                <p class="text-ocean-800 font-extrabold pt-1">Jadi, 42 − 17 = 25!</p>
+              </div>
+            </div>
+
+            <!-- Visualisasi Interaktif Penukaran 1 Puluhan -> 10 Satuan -->
+            <div class="lg:col-span-6 bg-white border-2 border-ocean-300 rounded-3xl p-5 shadow-md">
+              <div class="flex items-center justify-between mb-3">
+                <span class="font-bold text-ocean-900 text-sm">Peragaan Meminjam 42 − 17:</span>
+                <button id="btn-demo-borrow" onclick="toggleBorrowDemo()" class="btn-bubble btn-bubble-amber px-3.5 py-1.5 text-xs">
+                  ✨ Klik untuk Pinjam 1 Puluhan!
+                </button>
+              </div>
+
+              <div id="borrow-demo-box" class="bg-ocean-50 rounded-2xl p-4 border border-ocean-200 text-center space-y-3">
+                <div class="grid grid-cols-2 gap-3">
+                  <div class="bg-white p-3 rounded-xl border border-amber-300">
+                    <p class="text-xs font-bold text-amber-800 mb-1">Puluhan</p>
+                    <p id="borrow-tens-label" class="text-2xl font-kid font-bold text-amber-600">4 Puluhan (40)</p>
+                    <div id="borrow-tens-visual" class="flex justify-center gap-1.5 mt-2 h-16 items-end">
+                      <div class="w-4 h-14 bg-amber-500 rounded border border-amber-800"></div>
+                      <div class="w-4 h-14 bg-amber-500 rounded border border-amber-800"></div>
+                      <div class="w-4 h-14 bg-amber-500 rounded border border-amber-800"></div>
+                      <div id="borrowable-ten-bar" class="w-4 h-14 bg-amber-400 rounded border-2 border-dashed border-rose-600 transition-all"></div>
+                    </div>
+                  </div>
+                  <div class="bg-white p-3 rounded-xl border border-leaf-400">
+                    <p class="text-xs font-bold text-leaf-700 mb-1">Satuan</p>
+                    <p id="borrow-ones-label" class="text-2xl font-kid font-bold text-leaf-600">2 Satuan</p>
+                    <div id="borrow-ones-visual" class="flex flex-wrap justify-center gap-1.5 mt-2 min-h-[4rem] items-center">
+                      <div class="w-4 h-4 bg-leaf-500 rounded border border-leaf-700"></div>
+                      <div class="w-4 h-4 bg-leaf-500 rounded border border-leaf-700"></div>
+                    </div>
+                  </div>
+                </div>
+                <p id="borrow-status-msg" class="text-xs font-semibold text-slate-700">
+                  Saat ini satuan hanya ada 2. Klik tombol di atas untuk memecah 1 batang puluhan menjadi 10 satuan!
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUB-MATERI 4: KARTU FLIP & CEK PEMAHAMAN KILAT -->
+        <div id="materi-step-4" class="materi-panel hidden space-y-6">
+          <div>
+            <h3 class="text-lg sm:text-xl font-bold text-ocean-900 mb-1">
+              🃏 Kartu Konsep Bolak-Balik (Klik kartu untuk membuka rahasianya!)
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-600 mb-4">
+              Sentuh atau klik setiap kartu di bawah ini untuk melihat penjelasan dan contohnya.
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <!-- Flip Card 1 -->
+              <div class="flip-card h-44" onclick="this.classList.toggle('flipped'); playBubbleClick();">
+                <div class="flip-card-inner">
+                  <div class="flip-card-front bg-gradient-to-br from-ocean-700 to-ocean-900 text-white p-5 flex flex-col items-center justify-center text-center border-2 border-ocean-400 shadow-lg">
+                    <span class="text-3xl mb-2">➖</span>
+                    <h4 class="font-bold text-lg">Pengurangan dengan Nol (0)</h4>
+                    <p class="text-xs text-blue-200 mt-1">(Klik untuk membalik)</p>
+                  </div>
+                  <div class="flip-card-back bg-ocean-50 border-2 border-ocean-600 p-4 flex flex-col items-center justify-center text-center">
+                    <p class="text-sm font-bold text-ocean-900 mb-1">Bilangan dikurangi 0 hasilnya tetap bilangan itu sendiri!</p>
+                    <p class="text-lg font-kid font-bold text-leaf-700 bg-white px-3 py-1 rounded-xl border border-leaf-400">
+                      29 − 0 = 29
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Flip Card 2 -->
+              <div class="flip-card h-44" onclick="this.classList.toggle('flipped'); playBubbleClick();">
+                <div class="flip-card-inner">
+                  <div class="flip-card-front bg-gradient-to-br from-leaf-500 to-leaf-700 text-ocean-950 p-5 flex flex-col items-center justify-center text-center border-2 border-leaf-300 shadow-lg">
+                    <span class="text-3xl mb-2">🎯</span>
+                    <h4 class="font-bold text-lg">Dikurangi Bilangan Sama</h4>
+                    <p class="text-xs text-ocean-900 mt-1">(Klik untuk membalik)</p>
+                  </div>
+                  <div class="flip-card-back bg-leaf-300/30 border-2 border-leaf-600 p-4 flex flex-col items-center justify-center text-center">
+                    <p class="text-sm font-bold text-ocean-900 mb-1">Jika suatu bilangan dikurangi bilangan yang sama, hasilnya selalu 0!</p>
+                    <p class="text-lg font-kid font-bold text-ocean-800 bg-white px-3 py-1 rounded-xl border border-ocean-400">
+                      35 − 35 = 0
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Flip Card 3 -->
+              <div class="flip-card h-44" onclick="this.classList.toggle('flipped'); playBubbleClick();">
+                <div class="flip-card-inner">
+                  <div class="flip-card-front bg-gradient-to-br from-amber-500 to-orange-600 text-white p-5 flex flex-col items-center justify-center text-center border-2 border-amber-300 shadow-lg">
+                    <span class="text-3xl mb-2">🔍</span>
+                    <h4 class="font-bold text-lg">Kata Kunci Soal Cerita</h4>
+                    <p class="text-xs text-amber-100 mt-1">(Klik untuk membalik)</p>
+                  </div>
+                  <div class="flip-card-back bg-amber-50 border-2 border-amber-500 p-4 flex flex-col items-center justify-center text-center">
+                    <p class="text-xs font-bold text-slate-800 mb-1">Kata tanda pengurangan di soal cerita:</p>
+                    <p class="text-sm font-extrabold text-rose-700">
+                      "Sisa", "Dimakan", "Diberikan", "Hilang", "Pecah", "Selisih"
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cek Pemahaman Kilat di Tab Materi -->
+          <div class="bg-ocean-50 border-2 border-ocean-300 rounded-3xl p-4 sm:p-5">
+            <h4 class="font-bold text-ocean-900 text-base mb-2">⚡ Cek Pemahaman Kilat:</h4>
+            <p class="text-sm text-slate-700 mb-3">
+              Rani memiliki <strong>26</strong> pensil warna. Sebanyak <strong>12</strong> pensil dipinjam teman-temannya. Berapa sisa pensil warna Rani?
+            </p>
+            <div class="flex flex-wrap gap-2.5">
+              <button onclick="checkQuickCheck(14, this)" class="btn-bubble btn-bubble-white px-4 py-2 text-sm">A. 14 pensil</button>
+              <button onclick="checkQuickCheck(16, this)" class="btn-bubble btn-bubble-white px-4 py-2 text-sm">B. 16 pensil</button>
+              <button onclick="checkQuickCheck(38, this)" class="btn-bubble btn-bubble-white px-4 py-2 text-sm">C. 38 pensil</button>
+            </div>
+            <p id="quick-check-feedback" class="mt-2.5 text-sm font-bold hidden"></p>
+          </div>
+        </div>
+
+        <div class="mt-7 pt-4 border-t border-ocean-100 flex justify-between items-center">
+          <button onclick="switchTab('tujuan')" class="btn-bubble btn-bubble-white px-4 py-2.5 text-sm">
+            ⬅️ Tujuan
+          </button>
+          <button onclick="switchTab('simulasi')" class="btn-bubble btn-bubble-leaf px-6 py-3 text-base">
+            Coba Simulasi Interaktif 🔬
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         TAB 4: SIMULASI INTERAKTIF ("LABORATORIUM MEJA HITUNG KONKRET")
+         =================================================================== -->
+    <section id="tab-simulasi" class="tab-section">
+      <div class="space-card-frame p-4 sm:p-7">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b-2 border-ocean-100 pb-4 mb-5">
+          <div>
+            <span class="px-3 py-1 rounded-full bg-leaf-500 text-ocean-950 text-xs font-extrabold">
+              Praktik Langsung & Visual Konkret
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-ocean-900 mt-1">
+              🔬 Laboratorium Meja Hitung Pengurangan (1 s.d 50)
+            </h2>
+          </div>
+
+          <!-- Pilihan Alat Peraga Konkret -->
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-bold text-slate-600">Pilih Benda:</span>
+            <button onclick="setSimObjectType('blocks')" id="sim-type-blocks" class="btn-bubble btn-bubble-ocean px-3 py-1.5 text-xs">
+              🪵 Balok Puluhan-Satuan
+            </button>
+            <button onclick="setSimObjectType('apples')" id="sim-type-apples" class="btn-bubble btn-bubble-white px-3 py-1.5 text-xs">
+              🍎 Buah Apel
+            </button>
+            <button onclick="setSimObjectType('marbles')" id="sim-type-marbles" class="btn-bubble btn-bubble-white px-3 py-1.5 text-xs">
+              🔮 Kelereng Kaca
+            </button>
+          </div>
+        </div>
+
+        <!-- Panel Kontrol Manipulasi Bilangan (Sebab-Akibat) -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-5">
+          <!-- Kontrol Bilangan Awal (10 - 50) -->
+          <div class="bg-ocean-50 border-2 border-ocean-300 rounded-2xl p-4">
+            <div class="flex justify-between items-center mb-1">
+              <label for="sim-minuend" class="text-xs font-extrabold uppercase text-ocean-800">
+                1. Jumlah Benda Awal (10–50)
+              </label>
+              <span id="sim-minuend-badge" class="px-3 py-0.5 rounded-full bg-ocean-700 text-white font-kid font-bold text-lg">
+                34
+              </span>
+            </div>
+            <input type="range" id="sim-minuend" min="10" max="50" value="34" oninput="updateSimInputs()"
+              class="w-full accent-ocean-700 cursor-pointer my-2" />
+            <div class="flex justify-between items-center gap-2">
+              <button onclick="adjustSimVal('minuend', -1)" class="btn-bubble btn-bubble-white px-3 py-1 text-xs">− 1</button>
+              <span id="sim-minuend-breakdown" class="text-xs font-bold text-ocean-900">3 Puluhan + 4 Satuan</span>
+              <button onclick="adjustSimVal('minuend', 1)" class="btn-bubble btn-bubble-white px-3 py-1 text-xs">+ 1</button>
+            </div>
+          </div>
+
+          <!-- Kontrol Bilangan Pengurang (1 - Minuend) -->
+          <div class="bg-rose-50 border-2 border-rose-300 rounded-2xl p-4">
+            <div class="flex justify-between items-center mb-1">
+              <label for="sim-subtrahend" class="text-xs font-extrabold uppercase text-rose-800">
+                2. Banyak Benda Diambil
+              </label>
+              <span id="sim-subtrahend-badge" class="px-3 py-0.5 rounded-full bg-rose-600 text-white font-kid font-bold text-lg">
+                16
+              </span>
+            </div>
+            <input type="range" id="sim-subtrahend" min="1" max="34" value="16" oninput="updateSimInputs()"
+              class="w-full accent-rose-600 cursor-pointer my-2" />
+            <div class="flex justify-between items-center gap-2">
+              <button onclick="adjustSimVal('subtrahend', -1)" class="btn-bubble btn-bubble-white px-3 py-1 text-xs">− 1</button>
+              <span id="sim-subtrahend-breakdown" class="text-xs font-bold text-rose-900">1 Puluhan + 6 Satuan</span>
+              <button onclick="adjustSimVal('subtrahend', 1)" class="btn-bubble btn-bubble-white px-3 py-1 text-xs">+ 1</button>
+            </div>
+          </div>
+
+          <!-- Tombol Aksi Bertahap Simulasi -->
+          <div class="bg-leaf-300/30 border-2 border-leaf-500 rounded-2xl p-4 flex flex-col justify-between">
+            <p class="text-xs font-extrabold uppercase text-ocean-950 mb-2">
+              3. Jalankan Percobaan Hitung:
+            </p>
+            <div class="grid grid-cols-2 gap-2">
+              <button id="btn-sim-borrow" onclick="simActionBorrow()" class="btn-bubble btn-bubble-amber py-2 px-2.5 text-xs">
+                🔄 Pinjam Puluhan
+              </button>
+              <button id="btn-sim-subtract" onclick="simActionSubtract()" class="btn-bubble btn-bubble-leaf py-2 px-2.5 text-xs">
+                ✂️ Kurangi Benda
+              </button>
+            </div>
+            <button onclick="resetSimStage()" class="btn-bubble btn-bubble-white w-full py-1.5 text-xs mt-2">
+              ↺ Ulangi dari Awal
+            </button>
+          </div>
+        </div>
+
+        <!-- PANGGUNG VISUAL REALISTIS: MEJA KAYU ALAMI & AREA BENDA KONKRET -->
+        <div class="rounded-3xl overflow-hidden border-4 border-amber-700 shadow-2xl relative"
+             style="background: linear-gradient(180deg, #78350f 0%, #92400e 12%, #b45309 55%, #78350f 100%);">
+          <!-- Pencahayaan Meja Realistis -->
+          <div class="absolute inset-0 pointer-events-none"
+               style="background: radial-gradient(circle at 50% 25%, rgba(254, 243, 199, 0.28) 0%, transparent 68%);"></div>
+
+          <!-- Header Papan Tulis Mini di Atas Meja -->
+          <div class="relative z-10 bg-emerald-950/95 border-b-4 border-amber-800 px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-white">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-leaf-500 text-ocean-950 text-xs font-extrabold">Papan Pengamatan</span>
+              <span id="sim-status-banner" class="text-xs sm:text-sm font-semibold text-emerald-100">
+                Siap menghitung 34 − 16. Perhatikan satuannya: 4 lebih kecil dari 6!
+              </span>
+            </div>
+            <div class="font-kid text-xl sm:text-2xl font-bold text-amber-300 bg-black/35 px-4 py-1 rounded-full border border-amber-400/40">
+              <span id="sim-board-eq">34 − 16 = ?</span>
+            </div>
+          </div>
+
+          <!-- Area Benda di Atas Meja (Kiri: Benda di Meja, Kanan: Keranjang Diambil) -->
+          <div class="relative z-10 p-4 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-4">
+            <!-- Zona Benda Tersisa di Meja (8 kolom) -->
+            <div class="lg:col-span-8 bg-amber-950/35 backdrop-blur-xs rounded-2xl p-4 border-2 border-amber-400/40 shadow-inner min-h-[240px] flex flex-col justify-between">
+              <div class="flex items-center justify-between mb-3">
+                <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-950 text-xs font-extrabold shadow">
+                  📦 Benda di Atas Meja (Tersisa)
+                </span>
+                <span id="sim-table-count-label" class="text-white font-bold text-sm bg-black/40 px-3 py-1 rounded-full">
+                  3 Puluhan & 4 Satuan (= 34)
+                </span>
+              </div>
+
+              <!-- Kontainer SVG Benda Konkret -->
+              <div id="sim-table-stage" class="grid grid-cols-1 sm:grid-cols-2 gap-3 my-auto">
+                <!-- Area Puluhan -->
+                <div class="bg-amber-900/45 rounded-xl p-3 border border-amber-300/30">
+                  <p class="text-[11px] font-bold text-amber-200 uppercase mb-2">Kelompok Puluhan (Nilai 10)</p>
+                  <div id="sim-tens-container" class="flex flex-wrap gap-2 items-end min-h-[110px]">
+                    <!-- Dirender JS -->
+                  </div>
+                </div>
+                <!-- Area Satuan -->
+                <div class="bg-amber-900/45 rounded-xl p-3 border border-amber-300/30">
+                  <p class="text-[11px] font-bold text-leaf-300 uppercase mb-2">Kelompok Satuan (Nilai 1)</p>
+                  <div id="sim-ones-container" class="flex flex-wrap gap-1.5 items-center min-h-[110px]">
+                    <!-- Dirender JS -->
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Zona Keranjang Pengambilan (4 kolom) -->
+            <div class="lg:col-span-4 bg-rose-950/45 rounded-2xl p-4 border-2 border-dashed border-rose-300/70 flex flex-col justify-between min-h-[240px]">
+              <div class="flex items-center justify-between mb-2">
+                <span class="px-3 py-1 rounded-full bg-rose-500 text-white text-xs font-extrabold shadow">
+                  🧺 Keranjang Diambil (−)
+                </span>
+                <span id="sim-taken-count-label" class="text-rose-100 font-bold text-xs bg-black/40 px-2.5 py-1 rounded-full">
+                  0 benda
+                </span>
+              </div>
+
+              <div id="sim-taken-container" class="flex flex-wrap gap-2 items-center justify-center my-auto p-3 bg-black/20 rounded-xl min-h-[120px]">
+                <p class="text-xs text-rose-200/80 text-center italic">
+                  Belum ada benda yang diambil. Klik tombol "Kurangi Benda"!
+                </p>
+              </div>
+
+              <!-- Penjelasan Ilmiah/Matematis Hasil Percobaan -->
+              <div id="sim-explanation-box" class="mt-3 bg-white/95 text-slate-900 rounded-xl p-3 text-xs leading-relaxed shadow">
+                <strong>Petunjuk:</strong> Periksa apakah satuan di meja cukup untuk diambil. Jika kurang, tekan <strong>"Pinjam Puluhan"</strong> terlebih dahulu!
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         TAB 5: GAME EDUKASI INTERAKTIF ("PANEN APEL & TANGKAP ANGKA")
+         =================================================================== -->
+    <section id="tab-game" class="tab-section">
+      <div class="space-card-frame p-4 sm:p-7">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b-2 border-ocean-100 pb-4 mb-5">
+          <div>
+            <span class="px-3 py-1 rounded-full bg-amber-300 text-ocean-950 text-xs font-extrabold">
+              Bermain Sambil Berhitung
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-ocean-900 mt-1">
+              🎮 Game Edukasi: Panen Buah & Gelembung Jawaban
+            </h2>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-600 font-semibold">
+            Pilih gelembung jawaban yang benar sebelum waktu habis!
+          </p>
+        </div>
+
+        <!-- Panggung Utama Game -->
+        <div class="bg-gradient-to-b from-ocean-900 via-ocean-800 to-ocean-950 rounded-3xl p-4 sm:p-6 border-4 border-ocean-400 text-white shadow-2xl relative overflow-hidden">
+          <!-- HUD Game (Skor, Nyawa, Waktu, Combo) -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-5">
+            <div class="bg-white/10 backdrop-blur-xs rounded-2xl p-2.5 text-center border border-white/20">
+              <p class="text-[11px] text-blue-200 uppercase font-bold">Skor Kamu</p>
+              <p id="game-score" class="text-2xl font-kid font-bold text-leaf-400">0</p>
+            </div>
+            <div class="bg-white/10 backdrop-blur-xs rounded-2xl p-2.5 text-center border border-white/20">
+              <p class="text-[11px] text-blue-200 uppercase font-bold">Nyawa</p>
+              <p id="game-lives" class="text-xl font-bold">❤️❤️❤️</p>
+            </div>
+            <div class="bg-white/10 backdrop-blur-xs rounded-2xl p-2.5 text-center border border-white/20">
+              <p class="text-[11px] text-blue-200 uppercase font-bold">Sisa Waktu</p>
+              <p id="game-timer" class="text-2xl font-kid font-bold text-amber-300">60 dtk</p>
+            </div>
+            <div class="bg-white/10 backdrop-blur-xs rounded-2xl p-2.5 text-center border border-white/20">
+              <p class="text-[11px] text-blue-200 uppercase font-bold">Beruntun</p>
+              <p id="game-streak" class="text-2xl font-kid font-bold text-sky-300">0x 🔥</p>
+            </div>
+          </div>
+
+          <!-- Layar Awal Game -->
+          <div id="game-start-screen" class="py-10 text-center space-y-4">
+            <div class="text-5xl">🍎🧺✨</div>
+            <h3 class="text-2xl sm:text-3xl font-bold text-white">
+              Siap Menangkap Jawaban Pengurangan?
+            </h3>
+            <p class="text-sm sm:text-base text-blue-100 max-w-lg mx-auto">
+              Hitung pengurangan bilangan 1 s.d 50 yang muncul di layar, lalu klik gelembung angka yang tepat. Setiap jawaban benar mendapat <strong>+10 poin</strong>!
+            </p>
+            <button onclick="startEduGame()" class="btn-bubble btn-bubble-leaf px-8 py-4 text-lg">
+              ▶️ Mulai Permainan
+            </button>
+          </div>
+
+          <!-- Layar Bermain Aktif -->
+          <div id="game-play-screen" class="hidden space-y-6 py-4">
+            <!-- Kartu Soal Tantangan -->
+            <div class="max-w-md mx-auto bg-white text-ocean-950 rounded-3xl p-6 text-center border-4 border-leaf-400 shadow-xl">
+              <p id="game-context-hint" class="text-xs font-bold text-ocean-700 mb-1">
+                Hitunglah hasil pengurangan berikut:
+              </p>
+              <div id="game-question-text" class="text-4xl sm:text-5xl font-kid font-bold text-ocean-900 tracking-wide my-2">
+                28 − 13 = ?
+              </div>
+              <div id="game-feedback-toast" class="h-6 text-sm font-extrabold"></div>
+            </div>
+
+            <!-- 4 Gelembung Pilihan Jawaban -->
+            <div id="game-options-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 max-w-2xl mx-auto">
+              <!-- Diisi JS -->
+            </div>
+          </div>
+
+          <!-- Layar Selesai / Game Over -->
+          <div id="game-over-screen" class="hidden py-8 text-center space-y-4">
+            <div id="game-stars-display" class="text-4xl sm:text-5xl">⭐⭐⭐</div>
+            <h3 class="text-2xl sm:text-3xl font-bold text-leaf-400">
+              Permainan Selesai!
+            </h3>
+            <p id="game-final-summary" class="text-base text-blue-100">
+              Kamu berhasil mengumpulkan 0 poin!
+            </p>
+            <div class="pt-2">
+              <button onclick="startEduGame()" class="btn-bubble btn-bubble-leaf px-7 py-3.5 text-base sm:text-lg">
+                🔄 Main Lagi
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         TAB 6: CONTOH SOAL & LANGKAH PEMBAHASAN BERTAHAP
+         =================================================================== -->
+    <section id="tab-contoh" class="tab-section">
+      <div class="space-card-frame p-5 sm:p-8">
+        <div class="border-b-2 border-ocean-100 pb-4 mb-6">
+          <span class="px-3 py-1 rounded-full bg-ocean-100 text-ocean-800 text-xs font-extrabold">
+            Belajar Langkah demi Langkah
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-ocean-900 mt-1">
+            📝 Contoh Soal & Pembahasan Lengkap
+          </h2>
+          <p class="text-sm text-slate-600 mt-1">
+            Klik tombol <strong>"Tampilkan Langkah Penyelesaian"</strong> pada setiap soal untuk memahami cara mengerjakannya!
+          </p>
+        </div>
+
+        <div id="examples-list" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <!-- Dirender dinamis oleh JavaScript agar rapi dan interaktif -->
+        </div>
+
+        <div class="mt-7 pt-4 border-t border-ocean-100 flex justify-end">
+          <button onclick="switchTab('kuis')" class="btn-bubble btn-bubble-leaf px-6 py-3 text-base">
+            Siap Mengerjakan Kuis Evaluasi 🏆
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         TAB 7: KUIS EVALUASI (10 SOAL CAMPURAN & SERTIFIKAT DIGITAL)
+         =================================================================== -->
+    <section id="tab-kuis" class="tab-section">
+      <div class="space-card-frame p-5 sm:p-8">
+        <!-- Header Kuis -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b-2 border-ocean-100 pb-4 mb-5">
+          <div>
+            <span class="px-3 py-1 rounded-full bg-leaf-500 text-ocean-950 text-xs font-extrabold">
+              Evaluasi Akhir • 10 Soal
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-ocean-900 mt-1">
+              🏆 Kuis Pengurangan Bilangan 1 s.d 50
+            </h2>
+          </div>
+          <div id="quiz-progress-badge" class="px-4 py-2 rounded-2xl bg-ocean-900 text-white font-bold text-sm text-center">
+            Soal 1 dari 10
+          </div>
+        </div>
+
+        <!-- Bar Kemajuan Kuis -->
+        <div id="quiz-progress-bar-wrap" class="w-full h-3.5 bg-ocean-100 rounded-full overflow-hidden mb-6 border border-ocean-200">
+          <div id="quiz-progress-bar" class="h-full bg-gradient-to-r from-ocean-700 to-leaf-500 transition-all duration-300" style="width: 10%;"></div>
+        </div>
+
+        <!-- Wadah Soal Aktif -->
+        <div id="quiz-active-container" class="space-y-5">
+          <div class="bg-ocean-50/90 border-2 border-ocean-200 rounded-3xl p-5 sm:p-6">
+            <div class="flex flex-wrap items-center gap-2 mb-3">
+              <span id="quiz-q-type-badge" class="px-3 py-1 rounded-full bg-ocean-700 text-white text-xs font-bold">
+                Pilihan Ganda
+              </span>
+              <span id="quiz-q-diff-badge" class="px-3 py-1 rounded-full bg-amber-200 text-amber-950 text-xs font-bold">
+                Tingkat: Mudah
+              </span>
+            </div>
+
+            <p id="quiz-question-text" class="text-lg sm:text-xl font-bold text-slate-900 leading-relaxed">
+              Memuat soal...
+            </p>
+          </div>
+
+          <!-- Area Jawaban Dinamis (Pilihan Ganda / Benar-Salah / Isian Singkat) -->
+          <div id="quiz-answer-area" class="space-y-3">
+            <!-- Diisi JS -->
+          </div>
+
+          <!-- Kotak Umpan Balik Instan Ramah Anak -->
+          <div id="quiz-feedback-box" class="hidden rounded-2xl p-4 border-2 text-sm sm:text-base leading-relaxed">
+            <!-- Diisi JS -->
+          </div>
+
+          <!-- Tombol Navigasi Soal -->
+          <div class="flex justify-end pt-2">
+            <button id="btn-quiz-next" onclick="nextQuizQuestion()" class="hidden btn-bubble btn-bubble-ocean px-6 py-3 text-base">
+              Soal Berikutnya ➡️
+            </button>
+          </div>
+        </div>
+
+        <!-- Layar Hasil Akhir & Piagam Sertifikat Digital -->
+        <div id="quiz-result-container" class="hidden space-y-6">
+          <!-- Ringkasan Nilai -->
+          <div class="bg-gradient-to-r from-ocean-900 via-ocean-800 to-ocean-900 text-white rounded-3xl p-6 text-center border-4 border-leaf-400 shadow-xl">
+            <p class="text-sm font-bold text-leaf-300 uppercase tracking-wider">Hasil Evaluasi Belajar</p>
+            <div class="my-3">
+              <span id="quiz-final-score" class="text-5xl sm:text-6xl font-kid font-bold text-white">100</span>
+              <span class="text-xl text-blue-200 font-bold"> / 100</span>
+            </div>
+            <p id="quiz-final-stats" class="text-sm sm:text-base text-blue-100 font-semibold">
+              Benar: 10 soal • Salah: 0 soal
+            </p>
+            <p id="quiz-motivation-text" class="mt-2 text-base sm:text-lg font-bold text-leaf-400">
+              Luar biasa! Kamu sudah sangat mahir berhitung pengurangan!
+            </p>
+          </div>
+
+          <!-- Rekap Nomor Soal (1-10) -->
+          <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-4">
+            <h4 class="font-bold text-slate-800 text-sm mb-3">📋 Rekap Jawaban Per Nomor:</h4>
+            <div id="quiz-recap-pills" class="grid grid-cols-5 sm:grid-cols-10 gap-2">
+              <!-- Diisi JS -->
+            </div>
+          </div>
+
+          <!-- PIAGAM / SERTIFIKAT DIGITAL -->
+          <div id="certificate-printable" class="relative bg-gradient-to-br from-amber-50 via-white to-ocean-50 border-8 border-double border-ocean-700 rounded-3xl p-6 sm:p-10 shadow-2xl text-center overflow-hidden">
+            <!-- Ornamen Sudut Emas -->
+            <div class="absolute top-3 left-3 w-12 h-12 border-t-4 border-l-4 border-amber-500 rounded-tl-xl"></div>
+            <div class="absolute top-3 right-3 w-12 h-12 border-t-4 border-r-4 border-amber-500 rounded-tr-xl"></div>
+            <div class="absolute bottom-3 left-3 w-12 h-12 border-b-4 border-l-4 border-amber-500 rounded-bl-xl"></div>
+            <div class="absolute bottom-3 right-3 w-12 h-12 border-b-4 border-r-4 border-amber-500 rounded-br-xl"></div>
+
+            <div class="inline-block px-4 py-1 rounded-full bg-ocean-700 text-white text-xs font-extrabold uppercase tracking-widest mb-2">
+              SDN UJUNGALANG 01
+            </div>
+            <h3 class="text-2xl sm:text-4xl font-kid font-bold text-ocean-900 tracking-wide">
+              PIAGAM PENGHARGAAN
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-600 font-semibold mt-1">
+              Diberikan kepada siswa hebat Kelas II (Fase A):
+            </p>
+
+            <div class="my-4 py-2 border-b-2 border-dashed border-amber-500 max-w-md mx-auto">
+              <p id="cert-student-name" class="text-2xl sm:text-3xl font-kid font-bold text-ocean-700">
+                Siswa Hebat Kelas II
+              </p>
+            </div>
+
+            <p class="text-xs sm:text-sm text-slate-700 max-w-xl mx-auto leading-relaxed">
+              Telah menyelesaikan Evaluasi Pembelajaran Interaktif Mata Pelajaran <strong>Matematika</strong> Materi <strong>Pengurangan Bilangan 1 s.d 50</strong> (Semester 1) dengan perolehan nilai:
+            </p>
+
+            <div class="my-3 inline-flex items-center gap-2 px-6 py-2 rounded-2xl bg-leaf-400/40 border-2 border-leaf-600">
+              <span class="text-2xl">🏅</span>
+              <span id="cert-score-value" class="text-2xl sm:text-3xl font-kid font-bold text-ocean-950">Nilai: 100</span>
+            </div>
+
+            <div class="mt-6 grid grid-cols-2 gap-4 max-w-lg mx-auto text-xs sm:text-sm pt-2">
+              <div>
+                <p class="text-slate-500">Tanggal Selesai</p>
+                <p id="cert-date" class="font-bold text-slate-800 mt-6">5 Desember 2026</p>
+              </div>
+              <div>
+                <p class="text-slate-500">Guru Kelas II</p>
+                <p class="font-bold text-ocean-900 underline mt-6">Runiyati Fransiska, S.Pd</p>
+                <p class="text-[11px] text-slate-600">SDN Ujungalang 01</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tombol Aksi Akhir -->
+          <div class="flex flex-wrap justify-center gap-3 pt-2">
+            <button onclick="restartQuiz()" class="btn-bubble btn-bubble-ocean px-6 py-3 text-base">
+              🔄 Ulangi Kuis
+            </button>
+            <button onclick="window.print()" class="btn-bubble btn-bubble-leaf px-6 py-3 text-base">
+              🖨️ Cetak / Simpan Piagam
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       KARAKTER PEMANDU ASTRONOT INTERAKTIF (POJOK LAYAR)
+       ===================================================================== -->
+  <div id="guide-widget" class="fixed bottom-3 right-3 z-30 flex items-end gap-2 max-w-[290px] sm:max-w-xs">
+    <!-- Balon Bicara Karakter -->
+    <div id="guide-speech-bubble"
+         class="bg-white/95 backdrop-blur-md border-2 border-ocean-500 rounded-2xl rounded-br-none p-3 shadow-xl text-xs text-slate-800 leading-snug transition-all">
+      <div class="flex items-center justify-between gap-2 mb-0.5">
+        <span class="font-extrabold text-ocean-700">Kak Bima (Pemandu)</span>
+        <button onclick="toggleGuideBubble()" class="text-slate-400 hover:text-slate-700 font-bold text-xs" title="Sembunyikan pesan">✕</button>
+      </div>
+      <p id="guide-message-text">
+        Halo! Klik aku kapan saja jika butuh semangat belajar pengurangan ya! 🚀
+      </p>
+    </div>
+
+    <!-- Avatar Astronot SVG Interaktif (Idle & Ekspresi) -->
+    <button onclick="interactWithGuide()" title="Klik Pemandu Belajar"
+      class="astronaut-idle w-16 h-16 sm:w-20 sm:h-20 shrink-0 focus:outline-none cursor-pointer drop-shadow-2xl">
+      <svg viewBox="0 0 120 120" class="w-full h-full">
+        <defs>
+          <radialGradient id="helmetGlass" cx="35%" cy="30%" r="70%">
+            <stop offset="0%" stop-color="#e0f2fe"/>
+            <stop offset="55%" stop-color="#38bdf8"/>
+            <stop offset="100%" stop-color="#1d4ed8"/>
+          </radialGradient>
+          <linearGradient id="suitGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#ffffff"/>
+            <stop offset="100%" stop-color="#cbd5e1"/>
+          </linearGradient>
+        </defs>
+        <!-- Badan Baju Astronot -->
+        <rect x="34" y="72" width="52" height="36" rx="16" fill="url(#suitGrad)" stroke="#1d4ed8" stroke-width="3"/>
+        <rect x="46" y="80" width="28" height="14" rx="5" fill="#1d4ed8"/>
+        <circle cx="53" cy="87" r="3" fill="#84cc16"/>
+        <circle cx="67" cy="87" r="3" fill="#f59e0b"/>
+        <!-- Tangan Melambai -->
+        <path d="M35 80 Q16 68 22 52" stroke="#ffffff" stroke-width="11" stroke-linecap="round" fill="none"/>
+        <circle cx="22" cy="52" r="6" fill="#84cc16" stroke="#1e3a8a" stroke-width="2"/>
+        <path d="M85 80 Q102 88 98 100" stroke="#ffffff" stroke-width="11" stroke-linecap="round" fill="none"/>
+        <!-- Helm -->
+        <circle cx="60" cy="44" r="34" fill="url(#suitGrad)" stroke="#1d4ed8" stroke-width="3"/>
+        <ellipse cx="60" cy="45" rx="26" ry="22" fill="url(#helmetGlass)"/>
+        <!-- Wajah Ramah di Dalam Helm -->
+        <circle cx="60" cy="47" r="18" fill="#fed7aa"/>
+        <!-- Mata Ekspresif -->
+        <g id="guide-eyes">
+          <circle cx="53" cy="44" r="2.8" fill="#0f172a"/>
+          <circle cx="67" cy="44" r="2.8" fill="#0f172a"/>
+          <circle cx="54" cy="43" r="1" fill="#ffffff"/>
+          <circle cx="68" cy="43" r="1" fill="#ffffff"/>
+        </g>
+        <!-- Mulut Ekspresif -->
+        <path id="guide-mouth" d="M54 52 Q60 58 66 52" stroke="#9a3412" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+        <!-- Antena Helm -->
+        <line x1="60" y1="10" x2="60" y2="3" stroke="#1d4ed8" stroke-width="3"/>
+        <circle cx="60" cy="3" r="4" fill="#84cc16"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- =====================================================================
+       MODAL KUSTOM RAMAH ANAK (PENGGANTI ALERT / CONFIRM)
+       ===================================================================== -->
+  <div id="custom-modal-backdrop" class="fixed inset-0 z-50 bg-ocean-950/75 backdrop-blur-xs hidden items-center justify-center p-4">
+    <div class="bg-white border-4 border-ocean-500 rounded-3xl max-w-md w-full p-6 text-center shadow-2xl space-y-4">
+      <div id="custom-modal-icon" class="text-5xl">🌟</div>
+      <h3 id="custom-modal-title" class="text-xl font-bold text-ocean-900">Informasi</h3>
+      <p id="custom-modal-text" class="text-sm sm:text-base text-slate-700 leading-relaxed"></p>
+      <button onclick="closeCustomModal()" class="btn-bubble btn-bubble-leaf px-6 py-2.5 text-base">
+        Baik, Mengerti! 👍
+      </button>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       SCRIPT LOGIKA LENGKAP (AUDIO, PARTIKEL, MATERI, SIMULASI, GAME, KUIS)
+       ===================================================================== -->
+  <script>
+    /* ---------------------------------------------------------------------
+       1. WEB AUDIO API (EFEK SUARA SINTESIS TANPA FILE EKSTERNAL)
+       --------------------------------------------------------------------- */
+    let audioEnabled = true;
+    let audioCtx = null;
+
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) audioCtx = new AudioContext();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    function toggleAudio() {
+      audioEnabled = !audioEnabled;
+      document.getElementById('sound-icon').textContent = audioEnabled ? '🔊' : '🔇';
+      document.getElementById('sound-label').textContent = audioEnabled ? 'Suara Aktif' : 'Suara Mati';
+      if (audioEnabled) playBubbleClick();
+    }
+
+    function playBubbleClick() {
+      if (!audioEnabled) return;
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        const now = ctx.currentTime;
+        osc.frequency.setValueAtTime(380, now);
+        osc.frequency.exponentialRampToValueAtTime(760, now + 0.11);
+        gain.gain.setValueAtTime(0.16, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.12);
+      } catch (e) {}
+    }
+
+    function playCorrectSound() {
+      if (!audioEnabled) return;
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const notes = [523.25, 659.25, 783.99, 1046.5]; // C5, E5, G5, C6
+        notes.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          const start = ctx.currentTime + idx * 0.08;
+          osc.frequency.setValueAtTime(freq, start);
+          gain.gain.setValueAtTime(0.18, start);
+          gain.gain.exponentialRampToValueAtTime(0.001, start + 0.22);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(start);
+          osc.stop(start + 0.23);
+        });
+      } catch (e) {}
+    }
+
+    function playWrongSound() {
+      if (!audioEnabled) return;
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        const now = ctx.currentTime;
+        osc.frequency.setValueAtTime(280, now);
+        osc.frequency.linearRampToValueAtTime(190, now + 0.25);
+        gain.gain.setValueAtTime(0.16, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.26);
+      } catch (e) {}
+    }
+
+    function playCelebrationFanfare() {
+      if (!audioEnabled) return;
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const melody = [523.25, 659.25, 783.99, 659.25, 1046.5];
+        melody.forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          const t = ctx.currentTime + i * 0.12;
+          osc.frequency.setValueAtTime(freq, t);
+          gain.gain.setValueAtTime(0.2, t);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + 0.35);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(t);
+          osc.stop(t + 0.36);
+        });
+      } catch (e) {}
+    }
+
+    /* ---------------------------------------------------------------------
+       2. EFEK RIAK AIR (WATER RIPPLE) PADA SEMUA TOMBOL BUBBLE
+       --------------------------------------------------------------------- */
+    document.addEventListener('click', function (e) {
+      const btn = e.target.closest('.btn-bubble');
+      if (!btn || btn.disabled) return;
+      playBubbleClick();
+
+      const rect = btn.getBoundingClientRect();
+      const size = Math.max(rect.width, rect.height);
+      const ripple = document.createElement('span');
+      ripple.className = 'water-ripple';
+      ripple.style.width = ripple.style.height = size + 'px';
+      ripple.style.left = (e.clientX - rect.left - size / 2) + 'px';
+      ripple.style.top = (e.clientY - rect.top - size / 2) + 'px';
+      btn.appendChild(ripple);
+      setTimeout(() => ripple.remove(), 650);
+    });
+
+    /* ---------------------------------------------------------------------
+       3. KANVAS ANIMASI LATAR BELAKANG (BINTANG, GELEMBUNG, DAUN BERGUGURAN)
+       --------------------------------------------------------------------- */
+    (function initSpaceParticles() {
+      const canvas = document.getElementById('space-particle-canvas');
+      const ctx = canvas.getContext('2d');
+      let w = (canvas.width = window.innerWidth);
+      let h = (canvas.height = window.innerHeight);
+
+      window.addEventListener('resize', () => {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+      });
+
+      // Bintang berkilauan
+      const stars = Array.from({ length: 65 }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: Math.random() * 1.8 + 0.6,
+        phase: Math.random() * Math.PI * 2,
+        speed: 0.02 + Math.random() * 0.03
+      }));
+
+      // Gelembung melayang lembut ke atas
+      const bubbles = Array.from({ length: 16 }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: 6 + Math.random() * 14,
+        vy: 0.25 + Math.random() * 0.45,
+        vx: (Math.random() - 0.5) * 0.3
+      }));
+
+      // Daun hijau realistis berguguran perlahan
+      const leaves = Array.from({ length: 12 }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        size: 8 + Math.random() * 7,
+        vy: 0.35 + Math.random() * 0.5,
+        sway: Math.random() * Math.PI * 2,
+        rot: Math.random() * Math.PI * 2,
+        rotSpeed: (Math.random() - 0.5) * 0.02
+      }));
+
+      function drawLeaf(x, y, size, angle) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(angle);
+        ctx.beginPath();
+        ctx.moveTo(0, -size);
+        ctx.quadraticCurveTo(size * 0.85, 0, 0, size);
+        ctx.quadraticCurveTo(-size * 0.85, 0, 0, -size);
+        ctx.fillStyle = 'rgba(132, 204, 22, 0.36)';
+        ctx.fill();
+        // Tulang daun tengah
+        ctx.beginPath();
+        ctx.moveTo(0, -size * 0.8);
+        ctx.lineTo(0, size * 0.8);
+        ctx.strokeStyle = 'rgba(236, 252, 203, 0.45)';
+        ctx.lineWidth = 1;
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function animate() {
+        ctx.clearRect(0, 0, w, h);
+
+        // Gambar Bintang
+        stars.forEach(s => {
+          s.phase += s.speed;
+          const alpha = 0.25 + Math.abs(Math.sin(s.phase)) * 0.75;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255, 255, 255, ${alpha.toFixed(2)})`;
+          ctx.fill();
+        });
+
+        // Gambar Gelembung
+        bubbles.forEach(b => {
+          b.y -= b.vy;
+          b.x += b.vx;
+          if (b.y < -30) {
+            b.y = h + 30;
+            b.x = Math.random() * w;
+          }
+          ctx.beginPath();
+          ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+          ctx.strokeStyle = 'rgba(147, 197, 253, 0.26)';
+          ctx.lineWidth = 1.4;
+          ctx.stroke();
+          // Kilau gelembung
+          ctx.beginPath();
+          ctx.arc(b.x - b.r * 0.32, b.y - b.r * 0.32, b.r * 0.22, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.35)';
+          ctx.fill();
+        });
+
+        // Gambar Daun Berguguran Perlahan
+        leaves.forEach(l => {
+          l.y += l.vy;
+          l.sway += 0.02;
+          l.x += Math.sin(l.sway) * 0.45;
+          l.rot += l.rotSpeed;
+          if (l.y > h + 30) {
+            l.y = -25;
+            l.x = Math.random() * w;
+          }
+          drawLeaf(l.x, l.y, l.size, l.rot);
+        });
+
+        requestAnimationFrame(animate);
+      }
+
+      window.addEventListener('load', animate);
+    })();
+
+    /* ---------------------------------------------------------------------
+       4. NAVIGASI TAB, IDENTITAS SISWA, MODAL & KARAKTER PEMANDU
+       --------------------------------------------------------------------- */
+    let studentName = 'Siswa Hebat Kelas II';
+
+    const guideTips = {
+      beranda: 'Selamat datang! Tulis namamu dulu ya agar tercetak indah di Piagam Penghargaan nanti!',
+      tujuan: 'Ada 3 tujuan belajar kita hari ini. Yuk kita capai semuanya bersama-sama!',
+      materi: 'Klik buah apel dan kartu flip di tab Materi ini supaya makin paham konsep pengurangan!',
+      simulasi: 'Coba geser jumlah benda di meja kayu! Jika satuannya kurang, klik "Pinjam Puluhan" ya!',
+      game: 'Ayo tangkap gelembung jawaban yang benar! Hati-hati jangan sampai salah ya!',
+      contoh: 'Pelajari langkah demi langkah cara menghitung pengurangan bersusun dan soal cerita!',
+      kuis: 'Kerjakan 10 soal kuis dengan teliti. Baca setiap soal pelan-pelan ya, kamu pasti bisa!'
+    };
+
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-section').forEach(sec => sec.classList.remove('active'));
+      const target = document.getElementById('tab-' + tabId);
+      if (target) target.classList.add('active');
+
+      // Update gaya tombol navigasi aktif
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        if (btn.dataset.tab === tabId) {
+          btn.classList.remove('btn-bubble-white');
+          btn.classList.add('btn-bubble-leaf');
+        } else {
+          btn.classList.remove('btn-bubble-leaf');
+          btn.classList.add('btn-bubble-white');
+        }
+      });
+
+      // Perbarui pesan karakter pemandu
+      setGuideExpression('happy', guideTips[tabId] || 'Semangat belajar Matematika!');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function saveStudentName() {
+      const input = document.getElementById('input-student-name');
+      const val = input.value.trim();
+      if (!val) {
+        showCustomModal('✍️', 'Nama Belum Diisi', 'Silakan ketik nama lengkapmu terlebih dahulu di kotak yang tersedia ya!');
+        return;
+      }
+      studentName = val;
+      document.getElementById('header-student-name').textContent = studentName;
+      document.getElementById('header-student-pill').classList.remove('hidden');
+      document.getElementById('cert-student-name').textContent = studentName;
+
+      const msgEl = document.getElementById('student-welcome-msg');
+      msgEl.querySelector('span').textContent = studentName;
+      msgEl.classList.remove('hidden');
+
+      playCorrectSound();
+      setGuideExpression('celebrate', `Halo ${studentName}! Nama kamu sudah tersimpan. Yuk mulai belajar!`);
+    }
+
+    function setGuideExpression(mood, text) {
+      const bubble = document.getElementById('guide-speech-bubble');
+      const msgEl = document.getElementById('guide-message-text');
+      const mouth = document.getElementById('guide-mouth');
+      bubble.classList.remove('hidden');
+      if (text) msgEl.textContent = text;
+
+      if (mood === 'celebrate') {
+        mouth.setAttribute('d', 'M53 51 Q60 61 67 51 Z');
+      } else if (mood === 'think') {
+        mouth.setAttribute('d', 'M55 54 Q60 52 65 54');
+      } else {
+        mouth.setAttribute('d', 'M54 52 Q60 58 66 52');
+      }
+    }
+
+    function interactWithGuide() {
+      const cheers = [
+        'Kamu hebat! Terus berlatih menghitung pengurangan ya! 🌟',
+        'Ingat: jika satuan atas lebih kecil dari satuan bawah, pinjam 1 puluhan!',
+        'Matematika itu mudah dan seru jika memakai benda nyata! 🍎',
+        'Jangan terburu-buru saat membaca soal cerita ya!'
+      ];
+      const pick = cheers[Math.floor(Math.random() * cheers.length)];
+      playCorrectSound();
+      setGuideExpression('celebrate', pick);
+    }
+
+    function toggleGuideBubble() {
+      document.getElementById('guide-speech-bubble').classList.add('hidden');
+    }
+
+    function showCustomModal(icon, title, text) {
+      document.getElementById('custom-modal-icon').textContent = icon;
+      document.getElementById('custom-modal-title').textContent = title;
+      document.getElementById('custom-modal-text').textContent = text;
+      const backdrop = document.getElementById('custom-modal-backdrop');
+      backdrop.classList.remove('hidden');
+      backdrop.classList.add('flex');
+    }
+
+    function closeCustomModal() {
+      const backdrop = document.getElementById('custom-modal-backdrop');
+      backdrop.classList.add('hidden');
+      backdrop.classList.remove('flex');
+    }
+
+    /* ---------------------------------------------------------------------
+       5. LOGIKA TAB MATERI & EKSPLORASI BERTAHAP
+       --------------------------------------------------------------------- */
+    function selectMateriStep(stepNum) {
+      for (let i = 1; i <= 4; i++) {
+        const panel = document.getElementById('materi-step-' + i);
+        const btn = document.getElementById('mat-tab-' + i);
+        if (i === stepNum) {
+          panel.classList.remove('hidden');
+          btn.classList.remove('btn-bubble-white');
+          btn.classList.add('btn-bubble-ocean');
+        } else {
+          panel.classList.add('hidden');
+          btn.classList.remove('btn-bubble-ocean');
+          btn.classList.add('btn-bubble-white');
+        }
+      }
+    }
+
+    // Interaksi 15 Apel Realistis di Sub-Materi 1
+    let applesState = Array(15).fill(true); // true = ada, false = diambil
+
+    function renderInteractiveApples() {
+      const grid = document.getElementById('interactive-apples-grid');
+      if (!grid) return;
+      grid.innerHTML = '';
+
+      applesState.forEach((present, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.title = present ? 'Klik untuk mengambil apel ini' : 'Apel sudah diambil';
+        btn.className = `p-1.5 rounded-xl border transition-all flex items-center justify-center ${
+          present
+            ? 'bg-amber-50 border-amber-200 hover:scale-110 cursor-pointer shadow-xs'
+            : 'bg-slate-100 border-dashed border-slate-300 opacity-35 scale-90 cursor-pointer'
+        }`;
+        btn.onclick = () => {
+          applesState[idx] = !applesState[idx];
+          playBubbleClick();
+          renderInteractiveApples();
+        };
+
+        btn.innerHTML = `
+          <svg viewBox="0 0 64 64" class="w-10 h-10 sm:w-11 sm:h-11">
+            <path d="M32 16 Q30 7 37 3" stroke="#5c2d0c" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+            <path d="M34 11 C44 3, 57 6, 58 14 C49 18, 39 17, 34 11 Z" fill="#65a30d" stroke="#365314" stroke-width="1"/>
+            <path d="M32 17 C18 12, 6 24, 8 42 C10 58, 22 62, 32 59 C42 62, 54 58, 56 42 C58 24, 46 12, 32 17 Z" fill="${present ? '#dc2626' : '#94a3b8'}"/>
+            <ellipse cx="21" cy="32" rx="4.5" ry="9" transform="rotate(-18 21 32)" fill="#ffffff" opacity="0.42"/>
+          </svg>
+        `;
+        grid.appendChild(btn);
+      });
+
+      const remaining = applesState.filter(Boolean).length;
+      const taken = 15 - remaining;
+      document.getElementById('apple-equation-text').textContent = `15 − ${taken} = ${remaining}`;
+      document.getElementById('apple-story-text').textContent =
+        taken === 0
+          ? 'Ada 15 apel segar di piring. Klik apel untuk mengambilnya!'
+          : `Dari 15 apel, diambil ${taken} apel. Sisa apel di piring adalah ${remaining} buah.`;
+    }
+
+    function resetInteractiveApples() {
+      applesState = Array(15).fill(true);
+      renderInteractiveApples();
+    }
+
+    // Demo Teknik Meminjam di Sub-Materi 3
+    let borrowDemoDone = false;
+    function toggleBorrowDemo() {
+      borrowDemoDone = !borrowDemoDone;
+      const tensLabel = document.getElementById('borrow-tens-label');
+      const onesLabel = document.getElementById('borrow-ones-label');
+      const tensVis = document.getElementById('borrow-tens-visual');
+      const onesVis = document.getElementById('borrow-ones-visual');
+      const statusMsg = document.getElementById('borrow-status-msg');
+      const btn = document.getElementById('btn-demo-borrow');
+
+      if (borrowDemoDone) {
+        playCorrectSound();
+        tensLabel.textContent = '3 Puluhan (30)';
+        onesLabel.textContent = '12 Satuan';
+        tensVis.innerHTML = `
+          <div class="w-4 h-14 bg-amber-500 rounded border border-amber-800"></div>
+          <div class="w-4 h-14 bg-amber-500 rounded border border-amber-800"></div>
+          <div class="w-4 h-14 bg-amber-500 rounded border border-amber-800"></div>
+        `;
+        let cubes = '';
+        for (let i = 0; i < 12; i++) {
+          cubes += `<div class="w-3.5 h-3.5 ${i < 2 ? 'bg-leaf-500' : 'bg-amber-400'} rounded border border-slate-700 sim-obj-enter"></div>`;
+        }
+        onesVis.innerHTML = cubes;
+        statusMsg.innerHTML = '✅ Berhasil! 1 puluhan dipecah menjadi 10 satuan, sehingga satuan menjadi <strong>12</strong>. Sekarang <strong>12 − 7 = 5</strong>!';
+        btn.textContent = '↺ Kembalikan Semula';
+      } else {
+        tensLabel.textContent = '4 Puluhan (40)';
+        onesLabel.textContent = '2 Satuan';
+        tensVis.innerHTML = `
+          <div class="w-4 h-14 bg-amber-500 rounded border border-amber-800"></div>
+          <div class="w-4 h-14 bg-amber-500 rounded border border-amber-800"></div>
+          <div class="w-4 h-14 bg-amber-500 rounded border border-amber-800"></div>
+          <div class="w-4 h-14 bg-amber-400 rounded border-2 border-dashed border-rose-600"></div>
+        `;
+        onesVis.innerHTML = `
+          <div class="w-4 h-4 bg-leaf-500 rounded border border-leaf-700"></div>
+          <div class="w-4 h-4 bg-leaf-500 rounded border border-leaf-700"></div>
+        `;
+        statusMsg.textContent = 'Saat ini satuan hanya ada 2. Klik tombol di atas untuk memecah 1 batang puluhan menjadi 10 satuan!';
+        btn.textContent = '✨ Klik untuk Pinjam 1 Puluhan!';
+      }
+    }
+
+    // Cek Pemahaman Kilat di Sub-Materi 4
+    function checkQuickCheck(ans, btnEl) {
+      const fb = document.getElementById('quick-check-feedback');
+      fb.classList.remove('hidden');
+      if (ans === 14) {
+        playCorrectSound();
+        fb.className = 'mt-2.5 text-sm font-bold text-leaf-700 bg-leaf-300/30 p-3 rounded-xl border border-leaf-500';
+        fb.textContent = '🎉 Benar sekali! 26 − 12 = 14 pensil warna (Satuan: 6 − 2 = 4, Puluhan: 2 − 1 = 1).';
+      } else {
+        playWrongSound();
+        fb.className = 'mt-2.5 text-sm font-bold text-rose-700 bg-rose-50 p-3 rounded-xl border border-rose-300';
+        fb.textContent = '💡 Belum tepat. Yuk kurangkan satuannya dulu: 6 − 2 = 4, lalu puluhannya: 2 − 1 = 1.';
+      }
+    }
+
+    /* ---------------------------------------------------------------------
+       6. SIMULASI INTERAKTIF ("LABORATORIUM MEJA HITUNG KONKRET")
+       --------------------------------------------------------------------- */
+    let simState = {
+      type: 'blocks', // 'blocks' | 'apples' | 'marbles'
+      minuend: 34,
+      subtrahend: 16,
+      tensOnTable: 3,
+      onesOnTable: 4,
+      takenTotal: 0,
+      borrowed: false,
+      subtracted: false
+    };
+
+    function setSimObjectType(type) {
+      simState.type = type;
+      ['blocks', 'apples', 'marbles'].forEach(t => {
+        const b = document.getElementById('sim-type-' + t);
+        if (t === type) {
+          b.classList.remove('btn-bubble-white');
+          b.classList.add('btn-bubble-ocean');
+        } else {
+          b.classList.remove('btn-bubble-ocean');
+          b.classList.add('btn-bubble-white');
+        }
+      });
+      renderSimStage();
+    }
+
+    function adjustSimVal(field, delta) {
+      const mEl = document.getElementById('sim-minuend');
+      const sEl = document.getElementById('sim-subtrahend');
+      if (field === 'minuend') {
+        let nv = parseInt(mEl.value, 10) + delta;
+        nv = Math.max(10, Math.min(50, nv));
+        mEl.value = nv;
+      } else {
+        let nv = parseInt(sEl.value, 10) + delta;
+        nv = Math.max(1, Math.min(parseInt(mEl.value, 10), nv));
+        sEl.value = nv;
+      }
+      updateSimInputs();
+    }
+
+    function updateSimInputs() {
+      const mEl = document.getElementById('sim-minuend');
+      const sEl = document.getElementById('sim-subtrahend');
+      const m = parseInt(mEl.value, 10);
+      sEl.max = m;
+      let s = parseInt(sEl.value, 10);
+      if (s > m) {
+        s = m;
+        sEl.value = s;
+      }
+
+      simState.minuend = m;
+      simState.subtrahend = s;
+      document.getElementById('sim-minuend-badge').textContent = m;
+      document.getElementById('sim-subtrahend-badge').textContent = s;
+
+      const mT = Math.floor(m / 10);
+      const mO = m % 10;
+      const sT = Math.floor(s / 10);
+      const sO = s % 10;
+
+      document.getElementById('sim-minuend-breakdown').textContent = `${mT} Puluhan + ${mO} Satuan`;
+      document.getElementById('sim-subtrahend-breakdown').textContent = `${sT} Puluhan + ${sO} Satuan`;
+
+      resetSimStage();
+    }
+
+    function resetSimStage() {
+      simState.tensOnTable = Math.floor(simState.minuend / 10);
+      simState.onesOnTable = simState.minuend % 10;
+      simState.takenTotal = 0;
+      simState.borrowed = false;
+      simState.subtracted = false;
+
+      const sO = simState.subtrahend % 10;
+      const needBorrow = simState.onesOnTable < sO;
+
+      document.getElementById('sim-board-eq').textContent = `${simState.minuend} − ${simState.subtrahend} = ?`;
+      document.getElementById('sim-status-banner').textContent = needBorrow
+        ? `Satuan di meja (${simState.onesOnTable}) lebih kecil dari satuan pengurang (${sO}). Klik "Pinjam Puluhan"!`
+        : `Satuan di meja (${simState.onesOnTable}) cukup untuk dikurangi (${sO}). Langsung klik "Kurangi Benda"!`;
+
+      document.getElementById('sim-explanation-box').innerHTML = needBorrow
+        ? `<strong>Analisis Nilai Tempat:</strong> Karena <strong>${simState.onesOnTable} &lt; ${sO}</strong>, kita perlu menukar <strong>1 Puluhan</strong> menjadi <strong>10 Satuan</strong> terlebih dahulu.`
+        : `<strong>Analisis Nilai Tempat:</strong> Karena <strong>${simState.onesOnTable} ≥ ${sO}</strong>, kita bisa langsung mengambil <strong>${Math.floor(simState.subtrahend/10)} puluhan</strong> dan <strong>${sO} satuan</strong> tanpa meminjam.`;
+
+      renderSimStage();
+    }
+
+    function simActionBorrow() {
+      if (simState.subtracted) {
+        showCustomModal('ℹ️', 'Sudah Dikurangi', 'Pengurangan sudah selesai. Klik "Ulangi dari Awal" jika ingin mencoba lagi!');
+        return;
+      }
+      const sO = simState.subtrahend % 10;
+      if (simState.onesOnTable >= sO && !simState.borrowed) {
+        showCustomModal('👍', 'Tidak Perlu Meminjam', `Satuan di meja sudah ada ${simState.onesOnTable}, cukup untuk dikurangi ${sO}. Kamu bisa langsung klik "Kurangi Benda"!`);
+        return;
+      }
+      if (simState.borrowed) {
+        showCustomModal('✅', 'Sudah Meminjam', '1 Puluhan sudah dipecah menjadi 10 Satuan. Sekarang klik "Kurangi Benda"!');
+        return;
+      }
+      if (simState.tensOnTable <= 0) return;
+
+      simState.tensOnTable -= 1;
+      simState.onesOnTable += 10;
+      simState.borrowed = true;
+      playCorrectSound();
+
+      document.getElementById('sim-status-banner').textContent =
+        `Berhasil meminjam! Sekarang di meja ada ${simState.tensOnTable} Puluhan dan ${simState.onesOnTable} Satuan.`;
+      document.getElementById('sim-explanation-box').innerHTML =
+        `<strong>Langkah 1 Selesai:</strong> 1 Puluhan telah berubah menjadi 10 Satuan, sehingga satuan menjadi <strong>${simState.onesOnTable}</strong>. Sekarang klik <strong>"Kurangi Benda"</strong>!`;
+
+      renderSimStage();
+    }
+
+    function simActionSubtract() {
+      if (simState.subtracted) {
+        showCustomModal('🎉', 'Perhitungan Selesai', `Hasil dari ${simState.minuend} − ${simState.subtrahend} adalah ${simState.minuend - simState.subtrahend}.`);
+        return;
+      }
+      const sT = Math.floor(simState.subtrahend / 10);
+      const sO = simState.subtrahend % 10;
+
+      if (simState.onesOnTable < sO) {
+        playWrongSound();
+        showCustomModal('🔄', 'Pinjam Puluhan Dulu!', `Satuan di meja baru ada ${simState.onesOnTable}, belum cukup untuk diambil ${sO}. Klik tombol "Pinjam Puluhan" dulu ya!`);
+        return;
+      }
+
+      simState.tensOnTable -= sT;
+      simState.onesOnTable -= sO;
+      simState.takenTotal = simState.subtrahend;
+      simState.subtracted = true;
+
+      const result = simState.minuend - simState.subtrahend;
+      playCelebrationFanfare();
+
+      document.getElementById('sim-board-eq').textContent = `${simState.minuend} − ${simState.subtrahend} = ${result}`;
+      document.getElementById('sim-status-banner').textContent =
+        `Selesai! Diambil ${simState.subtrahend} benda, tersisa ${result} benda di atas meja.`;
+      document.getElementById('sim-explanation-box').innerHTML =
+        `<strong>Hasil Akhir:</strong> Sisa di meja adalah <strong>${simState.tensOnTable} Puluhan + ${simState.onesOnTable} Satuan = ${result}</strong>. Jadi, <strong>${simState.minuend} − ${simState.subtrahend} = ${result}</strong>!`;
+
+      setGuideExpression('celebrate', `Hebat! ${simState.minuend} − ${simState.subtrahend} hasilnya ${result}!`);
+      renderSimStage();
+    }
+
+    function createConcreteSVG(mode, isTen) {
+      if (mode === 'blocks') {
+        if (isTen) {
+          // Batang Puluhan Kayu Bertekstur (10 segmen)
+          return `
+            <svg viewBox="0 0 26 96" class="w-6 h-24 sim-obj-enter drop-shadow">
+              <rect x="2" y="2" width="22" height="92" rx="4" fill="#f59e0b" stroke="#78350f" stroke-width="1.8"/>
+              <line x1="2" y1="11" x2="24" y2="11" stroke="#92400e" stroke-width="1.2"/>
+              <line x1="2" y1="20" x2="24" y2="20" stroke="#92400e" stroke-width="1.2"/>
+              <line x1="2" y1="29" x2="24" y2="29" stroke="#92400e" stroke-width="1.2"/>
+              <line x1="2" y1="38" x2="24" y2="38" stroke="#92400e" stroke-width="1.2"/>
+              <line x1="2" y1="48" x2="24" y2="48" stroke="#92400e" stroke-width="1.2"/>
+              <line x1="2" y1="57" x2="24" y2="57" stroke="#92400e" stroke-width="1.2"/>
+              <line x1="2" y1="66" x2="24" y2="66" stroke="#92400e" stroke-width="1.2"/>
+              <line x1="2" y1="75" x2="24" y2="75" stroke="#92400e" stroke-width="1.2"/>
+              <line x1="2" y1="84" x2="24" y2="84" stroke="#92400e" stroke-width="1.2"/>
+              <line x1="5" y1="4" x2="5" y2="92" stroke="#fef3c7" stroke-width="1.5" opacity="0.65"/>
+            </svg>
+          `;
+        }
+        // Kubus Satuan Kayu
+        return `
+          <svg viewBox="0 0 28 28" class="w-6 h-6 sim-obj-enter drop-shadow">
+            <rect x="2" y="2" width="24" height="24" rx="5" fill="#84cc16" stroke="#365314" stroke-width="1.8"/>
+            <line x1="5" y1="5" x2="23" y2="5" stroke="#ecfccb" stroke-width="1.8" opacity="0.75"/>
+          </svg>
+        `;
+      }
+
+      if (mode === 'apples') {
+        if (isTen) {
+          // Keranjang Isi 10 Apel Merah Realistis
+          return `
+            <div class="bg-amber-100 border-2 border-amber-700 rounded-xl px-2 py-1.5 text-center sim-obj-enter shadow">
+              <div class="grid grid-cols-5 gap-0.5">
+                ${Array(10).fill('<span class="inline-block w-2.5 h-2.5 rounded-full bg-red-600 border border-red-900"></span>').join('')}
+              </div>
+              <span class="text-[9px] font-extrabold text-amber-950 block mt-1">10 Apel</span>
+            </div>
+          `;
+        }
+        return `
+          <svg viewBox="0 0 36 36" class="w-7 h-7 sim-obj-enter drop-shadow">
+            <path d="M18 9 Q17 4 21 2" stroke="#5c2d0c" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+            <path d="M19 6 C25 2, 32 4, 33 8 C28 11, 22 10, 19 6 Z" fill="#84cc16"/>
+            <path d="M18 10 C10 7, 3 14, 4 24 C5 33, 12 35, 18 33 C24 35, 31 33, 32 24 C33 14, 26 7, 18 10 Z" fill="#dc2626"/>
+            <ellipse cx="12" cy="18" rx="2.5" ry="5" transform="rotate(-18 12 18)" fill="#ffffff" opacity="0.45"/>
+          </svg>
+        `;
+      }
+
+      // Mode 'marbles' (Kelereng Kaca)
+      if (isTen) {
+        return `
+          <div class="bg-sky-100 border-2 border-sky-700 rounded-xl px-2 py-1.5 text-center sim-obj-enter shadow">
+            <div class="grid grid-cols-5 gap-0.5">
+              ${Array(10).fill('<span class="inline-block w-2.5 h-2.5 rounded-full bg-blue-600 border border-blue-950"></span>').join('')}
+            </div>
+            <span class="text-[9px] font-extrabold text-ocean-950 block mt-1">10 Kelereng</span>
+          </div>
+        `;
+      }
+      return `
+        <svg viewBox="0 0 32 32" class="w-6 h-6 sim-obj-enter drop-shadow">
+          <circle cx="16" cy="16" r="13" fill="#2563eb" stroke="#bfdbfe" stroke-width="1.5"/>
+          <path d="M9 15 Q16 10 23 17" stroke="#a3e635" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <circle cx="11" cy="11" r="3" fill="#ffffff" opacity="0.85"/>
+        </svg>
+      `;
+    }
+
+    function renderSimStage() {
+      const tensContainer = document.getElementById('sim-tens-container');
+      const onesContainer = document.getElementById('sim-ones-container');
+      const takenContainer = document.getElementById('sim-taken-container');
+
+      let tensHTML = '';
+      for (let i = 0; i < simState.tensOnTable; i++) {
+        tensHTML += createConcreteSVG(simState.type, true);
+      }
+      tensContainer.innerHTML = tensHTML || '<span class="text-xs text-amber-200/70 italic">0 Puluhan</span>';
+
+      let onesHTML = '';
+      for (let i = 0; i < simState.onesOnTable; i++) {
+        onesHTML += createConcreteSVG(simState.type, false);
+      }
+      onesContainer.innerHTML = onesHTML || '<span class="text-xs text-leaf-200/70 italic">0 Satuan</span>';
+
+      const totalRemaining = simState.tensOnTable * 10 + simState.onesOnTable;
+      document.getElementById('sim-table-count-label').textContent =
+        `${simState.tensOnTable} Puluhan & ${simState.onesOnTable} Satuan (= ${totalRemaining})`;
+
+      // Keranjang diambil
+      document.getElementById('sim-taken-count-label').textContent = `${simState.takenTotal} benda`;
+      if (simState.takenTotal === 0) {
+        takenContainer.innerHTML = `<p class="text-xs text-rose-200/80 text-center italic">Belum ada benda yang diambil. Klik tombol "Kurangi Benda"!</p>`;
+      } else {
+        const tT = Math.floor(simState.takenTotal / 10);
+        const tO = simState.takenTotal % 10;
+        let takenHTML = '';
+        for (let i = 0; i < tT; i++) takenHTML += createConcreteSVG(simState.type, true);
+        for (let i = 0; i < tO; i++) takenHTML += createConcreteSVG(simState.type, false);
+        takenContainer.innerHTML = takenHTML;
+      }
+    }
+
+    /* ---------------------------------------------------------------------
+       7. GAME EDUKASI INTERAKTIF ("PANEN BUAH & GELEMBUNG JAWABAN")
+       --------------------------------------------------------------------- */
+    let gameState = {
+      active: false,
+      score: 0,
+      lives: 3,
+      timeLeft: 60,
+      streak: 0,
+      correctAnswer: 0,
+      timerInterval: null
+    };
+
+    const gameContexts = [
+      'Di keranjang ada {a} apel, diambil {b} apel. Sisa:',
+      'Budi punya {a} kelereng, diberikan {b} ke adik. Sisa:',
+      'Ada {a} kue di piring, dimakan {b} kue. Sisa:',
+      'Ibu membeli {a} jeruk, dibagikan {b} jeruk. Sisa:',
+      'Hitung cepat pengurangan berikut:'
+    ];
+
+    function startEduGame() {
+      clearInterval(gameState.timerInterval);
+      gameState = {
+        active: true,
+        score: 0,
+        lives: 3,
+        timeLeft: 60,
+        streak: 0,
+        correctAnswer: 0,
+        timerInterval: null
+      };
+
+      document.getElementById('game-start-screen').classList.add('hidden');
+      document.getElementById('game-over-screen').classList.add('hidden');
+      document.getElementById('game-play-screen').classList.remove('hidden');
+
+      updateGameHUD();
+      generateGameQuestion();
+
+      gameState.timerInterval = setInterval(() => {
+        if (!gameState.active) return;
+        gameState.timeLeft -= 1;
+        updateGameHUD();
+        if (gameState.timeLeft <= 0) {
+          endEduGame();
+        }
+      }, 1000);
+    }
+
+    function updateGameHUD() {
+      document.getElementById('game-score').textContent = gameState.score;
+      document.getElementById('game-lives').textContent = '❤️'.repeat(Math.max(0, gameState.lives)) + '🖤'.repeat(Math.max(0, 3 - gameState.lives));
+      document.getElementById('game-timer').textContent = gameState.timeLeft + ' dtk';
+      document.getElementById('game-streak').textContent = gameState.streak + 'x 🔥';
+    }
+
+    function generateGameQuestion() {
+      // Bilangan 1 s.d 50
+      const a = Math.floor(Math.random() * 36) + 15; // 15..50
+      const b = Math.floor(Math.random() * (a - 1)) + 1; // 1..(a-1)
+      const ans = a - b;
+      gameState.correctAnswer = ans;
+
+      const tpl = gameContexts[Math.floor(Math.random() * gameContexts.length)];
+      document.getElementById('game-context-hint').textContent = tpl.replace('{a}', a).replace('{b}', b);
+      document.getElementById('game-question-text').textContent = `${a} − ${b} = ?`;
+      document.getElementById('game-feedback-toast').textContent = '';
+
+      // Buat 4 opsi unik
+      const options = new Set([ans]);
+      while (options.size < 4) {
+        const offset = Math.floor(Math.random() * 11) - 5;
+        const cand = ans + offset;
+        if (cand >= 0 && cand <= 50 && cand !== ans) {
+          options.add(cand);
+        }
+      }
+
+      const shuffled = Array.from(options).sort(() => Math.random() - 0.5);
+      const grid = document.getElementById('game-options-grid');
+      const colors = ['btn-bubble-leaf', 'btn-bubble-amber', 'btn-bubble-white', 'btn-bubble-ocean'];
+
+      grid.innerHTML = shuffled.map((val, idx) => `
+        <button onclick="submitGameAnswer(${val})"
+          class="btn-bubble ${colors[idx % colors.length]} py-5 text-2xl sm:text-3xl font-kid font-bold shadow-xl">
+          🫧 ${val}
+        </button>
+      `).join('');
+    }
+
+    function submitGameAnswer(picked) {
+      if (!gameState.active) return;
+      const toast = document.getElementById('game-feedback-toast');
+
+      if (picked === gameState.correctAnswer) {
+        playCorrectSound();
+        gameState.streak += 1;
+        const bonus = gameState.streak >= 3 ? 5 : 0;
+        gameState.score += 10 + bonus;
+        toast.className = 'h-6 text-sm font-extrabold text-leaf-600';
+        toast.textContent = bonus > 0 ? `🌟 Hebat! +10 (+${bonus} Bonus Beruntun!)` : '✅ Benar Sekali! +10 Poin';
+        updateGameHUD();
+        setTimeout(() => {
+          if (gameState.active) generateGameQuestion();
+        }, 550);
+      } else {
+        playWrongSound();
+        gameState.streak = 0;
+        gameState.lives -= 1;
+        toast.className = 'h-6 text-sm font-extrabold text-rose-600';
+        toast.textContent = `❌ Ups! Jawaban yang benar adalah ${gameState.correctAnswer}`;
+        updateGameHUD();
+
+        if (gameState.lives <= 0) {
+          setTimeout(endEduGame, 700);
+        } else {
+          setTimeout(() => {
+            if (gameState.active) generateGameQuestion();
+          }, 800);
+        }
+      }
+    }
+
+    function endEduGame() {
+      gameState.active = false;
+      clearInterval(gameState.timerInterval);
+      playCelebrationFanfare();
+
+      document.getElementById('game-play-screen').classList.add('hidden');
+      document.getElementById('game-over-screen').classList.remove('hidden');
+
+      let stars = '⭐';
+      if (gameState.score >= 80) stars = '⭐⭐⭐';
+      else if (gameState.score >= 40) stars = '⭐⭐';
+
+      document.getElementById('game-stars-display').textContent = stars;
+      document.getElementById('game-final-summary').innerHTML =
+        `Skor Akhir Kamu: <strong class="text-leaf-400 text-2xl">${gameState.score} Poin</strong>. Hebat sekali terus berlatih!`;
+    }
+
+    /* ---------------------------------------------------------------------
+       8. CONTOH SOAL & PEMBAHASAN BERTAHAP (TAB 6)
+       --------------------------------------------------------------------- */
+    const workedExamples = [
+      {
+        title: 'Contoh 1: Pengurangan Dasar dengan Benda',
+        badge: 'Mudah',
+        question: 'Di atas meja ada 19 buah jeruk manis. Sebanyak 7 buah jeruk dimakan oleh keluarga. Berapa sisa buah jeruk di atas meja?',
+        steps: [
+          'Diketahui: Jumlah jeruk awal = 19 buah, dimakan = 7 buah.',
+          'Kalimat matematika: 19 − 7 = ...',
+          'Hitung mundur 7 langkah dari 19, atau kurangkan satuannya: 9 − 7 = 2, puluhannya tetap 1.',
+          'Hasil Akhir: Sisa buah jeruk adalah 12 buah.'
+        ]
+      },
+      {
+        title: 'Contoh 2: Bersusun Tanpa Meminjam',
+        badge: 'Sedang',
+        question: 'Hitunglah hasil dari 47 − 23 dengan cara bersusun pendek!',
+        steps: [
+          'Susun bilangan lurus sesuai nilai tempat: 47 di atas dan 23 di bawah.',
+          'Kurangkan angka satuan terlebih dahulu: 7 − 3 = 4.',
+          'Kurangkan angka puluhan berikutnya: 4 − 2 = 2.',
+          'Hasil Akhir: Gabungan 2 puluhan dan 4 satuan adalah 24.'
+        ]
+      },
+      {
+        title: 'Contoh 3: Bersusun Dengan Teknik Meminjam',
+        badge: 'Menantang',
+        question: 'Berapakah hasil pengurangan dari 41 − 18?',
+        steps: [
+          'Perhatikan satuannya: 1 − 8 tidak cukup, maka pinjam 1 puluhan dari angka 4.',
+          'Angka 4 puluhan menjadi 3 puluhan, dan satuan 1 mendapat tambahan 10 menjadi 11.',
+          'Kurangkan satuannya: 11 − 8 = 3. Lalu kurangkan puluhannya: 3 − 1 = 2.',
+          'Hasil Akhir: Jadi, 41 − 18 = 23.'
+        ]
+      },
+      {
+        title: 'Contoh 4: Soal Cerita Sehari-hari',
+        badge: 'Cerita',
+        question: 'Toko buku memiliki persediaan 50 buku tulis. Pada hari Senin terjual 26 buku tulis. Berapa buku tulis yang belum terjual?',
+        steps: [
+          'Kalimat matematika dari soal cerita: 50 − 26 = ...',
+          'Satuan 0 tidak bisa dikurangi 6, pinjam 1 puluhan dari 5 puluhan (sisa 4 puluhan, satuan jadi 10).',
+          'Kurangkan satuan: 10 − 6 = 4. Kurangkan puluhan: 4 − 2 = 2.',
+          'Hasil Akhir: Buku tulis yang belum terjual ada 24 buku.'
+        ]
+      }
+    ];
+
+    function renderWorkedExamples() {
+      const container = document.getElementById('examples-list');
+      if (!container) return;
+      container.innerHTML = workedExamples.map((ex, idx) => `
+        <div class="bg-ocean-50/70 border-2 border-ocean-200 rounded-3xl p-5 flex flex-col justify-between shadow-sm">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <h3 class="font-bold text-ocean-900 text-base sm:text-lg">${ex.title}</h3>
+              <span class="px-2.5 py-0.5 rounded-full bg-leaf-400/50 text-ocean-950 text-xs font-extrabold">${ex.badge}</span>
+            </div>
+            <p class="text-sm text-slate-800 bg-white p-3.5 rounded-2xl border border-ocean-100 leading-relaxed mb-4">
+              ${ex.question}
+            </p>
+          </div>
+
+          <div>
+            <button onclick="toggleExampleSteps(${idx})" id="ex-btn-${idx}" class="btn-bubble btn-bubble-ocean w-full py-2.5 text-xs sm:text-sm">
+              👁️ Lihat Langkah Penyelesaian
+            </button>
+            <div id="ex-steps-${idx}" class="hidden mt-3 bg-white border-2 border-leaf-500 rounded-2xl p-3.5 space-y-2 text-xs sm:text-sm text-slate-800">
+              ${ex.steps.map((st, sIdx) => `
+                <div class="flex items-start gap-2">
+                  <span class="px-2 py-0.5 rounded-full bg-ocean-700 text-white font-bold text-[11px] shrink-0">L${sIdx + 1}</span>
+                  <p class="${sIdx === ex.steps.length - 1 ? 'font-extrabold text-ocean-800' : ''}">${st}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleExampleSteps(idx) {
+      const box = document.getElementById('ex-steps-' + idx);
+      const btn = document.getElementById('ex-btn-' + idx);
+      const isHidden = box.classList.contains('hidden');
+      if (isHidden) {
+        box.classList.remove('hidden');
+        btn.textContent = '🙈 Sembunyikan Langkah';
+      } else {
+        box.classList.add('hidden');
+        btn.textContent = '👁️ Lihat Langkah Penyelesaian';
+      }
+    }
+
+    /* ---------------------------------------------------------------------
+       9. KUIS EVALUASI 10 SOAL CAMPURAN & SERTIFIKAT DIGITAL (TAB 7)
+       --------------------------------------------------------------------- */
+    const quizBank = [
+      {
+        type: 'mc',
+        difficulty: 'Mudah',
+        question: 'Ibu membeli 18 buah pisang di pasar. Sebanyak 5 buah pisang dimakan bersama keluarga. Sisa buah pisang ibu sekarang adalah ...',
+        options: ['12 buah', '13 buah', '14 buah', '23 buah'],
+        correct: 1, // indeks '13 buah'
+        explanation: '18 − 5 = 13. Satuannya: 8 − 5 = 3, dan puluhannya tetap 1. Jadi sisa 13 buah pisang.'
+      },
+      {
+        type: 'tf',
+        difficulty: 'Mudah',
+        question: 'Perhatikan pernyataan berikut: Hasil dari 27 − 12 adalah 15.',
+        correct: true,
+        explanation: 'Benar! Satuan 7 − 2 = 5, dan puluhan 2 − 1 = 1, sehingga 27 − 12 = 15.'
+      },
+      {
+        type: 'mc',
+        difficulty: 'Mudah',
+        question: 'Hasil pengurangan dari 36 − 14 adalah ...',
+        options: ['21', '22', '24', '50'],
+        correct: 1,
+        explanation: '36 − 14 = 22 (Satuan: 6 − 4 = 2, Puluhan: 3 − 1 = 2).'
+      },
+      {
+        type: 'fill',
+        difficulty: 'Mudah',
+        question: 'Deni memiliki 25 butir kelereng. Ia memberikan 10 butir kelereng kepada adiknya. Sisa kelereng Deni adalah ... butir.',
+        correct: 15,
+        explanation: '25 − 10 = 15. Mengurangi 10 artinya mengurangi angka puluhannya sebanyak 1.'
+      },
+      {
+        type: 'mc',
+        difficulty: 'Sedang',
+        question: 'Di dalam kotak pensil ada 32 batang pensil warna. Sebanyak 15 batang dipinjam teman sekelas. Berapa sisa pensil warna di kotak?',
+        options: ['17 batang', '18 batang', '23 batang', '27 batang'],
+        correct: 0,
+        explanation: '32 − 15: Pinjam 1 puluhan sehingga 12 − 5 = 7 satuan, dan 2 − 1 = 1 puluhan. Hasilnya 17 batang.'
+      },
+      {
+        type: 'tf',
+        difficulty: 'Sedang',
+        question: 'Pernyataan: Hasil dari 40 − 16 adalah 34.',
+        correct: false,
+        explanation: 'Salah! Yang tepat adalah 40 − 16 = 24 (karena 4 puluhan dipinjam 1 menjadi 3 puluhan, 3 − 1 = 2).'
+      },
+      {
+        type: 'mc',
+        difficulty: 'Sedang',
+        question: 'Bilangan yang tepat untuk melengkapi titik-titik pada 45 − ... = 21 adalah ...',
+        options: ['22', '23', '24', '26'],
+        correct: 2,
+        explanation: 'Untuk mencari pengurangnya: 45 − 21 = 24. Cek: 45 − 24 = 21.'
+      },
+      {
+        type: 'fill',
+        difficulty: 'Sedang',
+        question: 'Hitunglah hasil pengurangan bersusun: 43 − 19 = ...',
+        correct: 24,
+        explanation: 'Pinjam 1 puluhan dari 4: satuan menjadi 13 − 9 = 4, puluhan menjadi 3 − 1 = 2. Jadi hasilnya 24.'
+      },
+      {
+        type: 'mc',
+        difficulty: 'Sulit',
+        question: 'Bibi membuat 48 potong kue bolu. Pagi hari terjual 19 potong dan siang hari terjual 12 potong. Sisa kue bolu Bibi adalah ... potong.',
+        options: ['15 potong', '17 potong', '19 potong', '29 potong'],
+        correct: 1,
+        explanation: 'Langkah 1: 48 − 19 = 29 potong. Langkah 2: 29 − 12 = 17 potong.'
+      },
+      {
+        type: 'fill',
+        difficulty: 'Sulit',
+        question: 'Selisih antara bilangan 50 dan 27 adalah ...',
+        correct: 23,
+        explanation: 'Selisih dicari dengan mengurangkan bilangan besar dengan bilangan kecil: 50 − 27 = 23.'
+      }
+    ];
+
+    let quizState = {
+      currentIndex: 0,
+      answered: false,
+      records: [] // boolean per nomor
+    };
+
+    function renderQuizQuestion() {
+      const q = quizBank[quizState.currentIndex];
+      quizState.answered = false;
+
+      document.getElementById('quiz-progress-badge').textContent = `Soal ${quizState.currentIndex + 1} dari ${quizBank.length}`;
+      document.getElementById('quiz-progress-bar').style.width = `${((quizState.currentIndex + 1) / quizBank.length) * 100}%`;
+
+      const typeNames = { mc: 'Pilihan Ganda', tf: 'Benar atau Salah', fill: 'Isian Singkat' };
+      document.getElementById('quiz-q-type-badge').textContent = typeNames[q.type];
+      document.getElementById('quiz-q-diff-badge').textContent = `Tingkat: ${q.difficulty}`;
+      document.getElementById('quiz-question-text').textContent = `${quizState.currentIndex + 1}. ${q.question}`;
+
+      const fbBox = document.getElementById('quiz-feedback-box');
+      fbBox.classList.add('hidden');
+      document.getElementById('btn-quiz-next').classList.add('hidden');
+
+      const area = document.getElementById('quiz-answer-area');
+
+      if (q.type === 'mc') {
+        const letters = ['A', 'B', 'C', 'D'];
+        area.innerHTML = `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            ${q.options.map((opt, idx) => `
+              <button onclick="gradeQuizAnswer(${idx})" id="quiz-opt-${idx}"
+                class="quiz-opt-btn btn-bubble btn-bubble-white justify-start px-5 py-4 text-left text-base">
+                <span class="w-8 h-8 rounded-full bg-ocean-700 text-white font-bold flex items-center justify-center shrink-0">${letters[idx]}</span>
+                <span>${opt}</span>
+              </button>
+            `).join('')}
+          </div>
+        `;
+      } else if (q.type === 'tf') {
+        area.innerHTML = `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-xl mx-auto">
+            <button onclick="gradeQuizAnswer(true)" id="quiz-tf-true"
+              class="quiz-opt-btn btn-bubble btn-bubble-leaf py-5 text-lg">
+              ✅ BENAR
+            </button>
+            <button onclick="gradeQuizAnswer(false)" id="quiz-tf-false"
+              class="quiz-opt-btn btn-bubble btn-bubble-rose py-5 text-lg">
+              ❌ SALAH
+            </button>
+          </div>
+        `;
+      } else if (q.type === 'fill') {
+        area.innerHTML = `
+          <div class="max-w-md mx-auto bg-white border-2 border-ocean-300 rounded-3xl p-4 space-y-3 shadow-sm">
+            <label for="quiz-fill-input" class="block text-xs font-bold text-ocean-800 text-center">
+              Ketik atau tekan angka jawabanmu di bawah ini:
+            </label>
+            <div class="flex gap-2">
+              <input type="number" id="quiz-fill-input" min="0" max="100" placeholder="?"
+                class="w-full text-center text-3xl font-kid font-bold py-2.5 rounded-2xl border-2 border-ocean-400 focus:border-ocean-700 focus:outline-none text-ocean-950" />
+              <button onclick="submitFillQuiz()" id="btn-submit-fill" class="btn-bubble btn-bubble-leaf px-5 py-2.5 text-base shrink-0">
+                Periksa ✔
+              </button>
+            </div>
+            <!-- Keypad Angka Ramah Layar Sentuh Anak SD -->
+            <div class="grid grid-cols-5 gap-1.5 pt-1">
+              ${[1,2,3,4,5,6,7,8,9,0].map(n => `
+                <button type="button" onclick="appendFillDigit(${n})"
+                  class="py-2 rounded-xl bg-ocean-50 hover:bg-ocean-100 border border-ocean-200 font-kid font-bold text-lg text-ocean-900">
+                  ${n}
+                </button>
+              `).join('')}
+            </div>
+            <div class="text-center">
+              <button type="button" onclick="clearFillDigit()" class="text-xs font-bold text-rose-600 hover:underline">
+                ⌫ Hapus Angka
+              </button>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function appendFillDigit(digit) {
+      if (quizState.answered) return;
+      const inp = document.getElementById('quiz-fill-input');
+      if (inp && inp.value.length < 3) {
+        inp.value += String(digit);
+      }
+    }
+
+    function clearFillDigit() {
+      if (quizState.answered) return;
+      const inp = document.getElementById('quiz-fill-input');
+      if (inp) inp.value = '';
+    }
+
+    function submitFillQuiz() {
+      const inp = document.getElementById('quiz-fill-input');
+      if (!inp || inp.value.trim() === '') {
+        showCustomModal('✍️', 'Isi Jawaban Dulu', 'Silakan masukkan angka jawabanmu terlebih dahulu sebelum menekan Periksa!');
+        return;
+      }
+      gradeQuizAnswer(parseInt(inp.value, 10));
+    }
+
+    function gradeQuizAnswer(userAns) {
+      if (quizState.answered) return;
+      quizState.answered = true;
+
+      const q = quizBank[quizState.currentIndex];
+      const isCorrect = userAns === q.correct;
+      quizState.records[quizState.currentIndex] = isCorrect;
+
+      // Nonaktifkan tombol pilihan agar tidak diklik ganda
+      document.querySelectorAll('.quiz-opt-btn').forEach(b => (b.disabled = true));
+      const fillInp = document.getElementById('quiz-fill-input');
+      const fillBtn = document.getElementById('btn-submit-fill');
+      if (fillInp) fillInp.disabled = true;
+      if (fillBtn) fillBtn.disabled = true;
+
+      if (q.type === 'mc') {
+        const rightBtn = document.getElementById('quiz-opt-' + q.correct);
+        if (rightBtn) {
+          rightBtn.classList.remove('btn-bubble-white');
+          rightBtn.classList.add('btn-bubble-leaf');
+        }
+        if (!isCorrect) {
+          const wrongBtn = document.getElementById('quiz-opt-' + userAns);
+          if (wrongBtn) {
+            wrongBtn.classList.remove('btn-bubble-white');
+            wrongBtn.classList.add('btn-bubble-rose');
+          }
+        }
+      }
+
+      const fbBox = document.getElementById('quiz-feedback-box');
+      fbBox.classList.remove('hidden');
+
+      if (isCorrect) {
+        playCorrectSound();
+        fbBox.className = 'rounded-2xl p-4 border-2 border-leaf-500 bg-leaf-300/30 text-ocean-950 text-sm sm:text-base leading-relaxed';
+        fbBox.innerHTML = `<strong>🎉 Hebat! Jawabanmu Benar!</strong><br>${q.explanation}`;
+        setGuideExpression('celebrate', 'Keren! Jawabanmu tepat sekali!');
+      } else {
+        playWrongSound();
+        fbBox.className = 'rounded-2xl p-4 border-2 border-rose-400 bg-rose-50 text-rose-950 text-sm sm:text-base leading-relaxed';
+        fbBox.innerHTML = `<strong>💡 Belum Tepat, Yuk Pelajari Pembahasannya:</strong><br>${q.explanation}`;
+        setGuideExpression('think', 'Tidak apa-apa! Baca pembahasannya supaya makin paham ya.');
+      }
+
+      const nextBtn = document.getElementById('btn-quiz-next');
+      nextBtn.classList.remove('hidden');
+      nextBtn.textContent = quizState.currentIndex === quizBank.length - 1 ? 'Lihat Nilai & Piagam 🏆' : 'Soal Berikutnya ➡️';
+    }
+
+    function nextQuizQuestion() {
+      if (quizState.currentIndex < quizBank.length - 1) {
+        quizState.currentIndex += 1;
+        renderQuizQuestion();
+      } else {
+        finishQuiz();
+      }
+    }
+
+    function finishQuiz() {
+      playCelebrationFanfare();
+      document.getElementById('quiz-active-container').classList.add('hidden');
+      document.getElementById('quiz-progress-bar-wrap').classList.add('hidden');
+      document.getElementById('quiz-result-container').classList.remove('hidden');
+
+      const correctCount = quizState.records.filter(Boolean).length;
+      const wrongCount = quizBank.length - correctCount;
+      const finalScore = correctCount * 10;
+
+      document.getElementById('quiz-final-score').textContent = finalScore;
+      document.getElementById('quiz-final-stats').textContent = `Benar: ${correctCount} soal • Salah: ${wrongCount} soal`;
+
+      let mot = '';
+      if (finalScore >= 90) mot = 'Luar Biasa! Kamu Bintang Matematika Kelas II! 🌟';
+      else if (finalScore >= 70) mot = 'Bagus Sekali! Kamu sudah memahami pengurangan dengan baik! 👏';
+      else mot = 'Tetap Semangat! Yuk coba simulasi lagi agar nilaimu semakin tinggi! 💪';
+      document.getElementById('quiz-motivation-text').textContent = mot;
+
+      // Rekap pil nomor
+      const recapEl = document.getElementById('quiz-recap-pills');
+      recapEl.innerHTML = quizState.records.map((ok, i) => `
+        <div class="py-2 rounded-xl text-center font-bold text-xs border ${
+          ok ? 'bg-leaf-400/40 border-leaf-600 text-ocean-950' : 'bg-rose-100 border-rose-400 text-rose-900'
+        }">
+          No.${i + 1} ${ok ? '✔' : '✘'}
+        </div>
+      `).join('');
+
+      // Isi Piagam Sertifikat Digital
+      document.getElementById('cert-student-name').textContent = studentName;
+      document.getElementById('cert-score-value').textContent = `Nilai: ${finalScore}`;
+      const today = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+      document.getElementById('cert-date').textContent = today;
+
+      setGuideExpression('celebrate', `Selamat ${studentName}! Nilaimu ${finalScore}! Piagam penghargaanmu sudah siap!`);
+    }
+
+    function restartQuiz() {
+      quizState = {
+        currentIndex: 0,
+        answered: false,
+        records: []
+      };
+      document.getElementById('quiz-result-container').classList.add('hidden');
+      document.getElementById('quiz-active-container').classList.remove('hidden');
+      document.getElementById('quiz-progress-bar-wrap').classList.remove('hidden');
+      renderQuizQuestion();
+    }
+
+    /* ---------------------------------------------------------------------
+       10. INISIALISASI SAAT HALAMAN SELESAI DIMUAT
+       --------------------------------------------------------------------- */
+    window.addEventListener('DOMContentLoaded', () => {
+      renderInteractiveApples();
+      updateSimInputs();
+      renderWorkedExamples();
+      renderQuizQuestion();
+    });
+  </script>
+</body>
+</html>
